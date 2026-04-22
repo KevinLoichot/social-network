@@ -1,0 +1,31 @@
+package domain
+
+import "time"
+
+// User represents a registered user.
+type User struct {
+	ID        int64     `json:"id"`
+	Username  string    `json:"userName"`
+	Email     string    `json:"email"`
+	Password  string    `json:"password"`
+	FirstName string    `json:"firstName"`
+	LastName  string    `json:"lastName"`
+	Age       int       `json:"age"`
+	Gender    string    `json:"gender"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// UserRepository defines the data access interface for users.
+type UserRepository interface {
+	Create(user *User) error
+	GetByID(id int64) (*User, error)
+	GetByUsername(username string) (*User, error)
+	GetByEmail(email string) (*User, error)
+	GetAll() ([]User, error)
+}
+
+// UserService defines the business logic interface for user management.
+type UserService interface {
+	Register(username, email, password, firstName, lastName, gender string, age int) error
+	List() ([]User, error)
+}
