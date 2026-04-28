@@ -1,292 +1,133 @@
-# Guide de Contribution - Real-Time Forum
+# Contributing Guide - Social Network
 
-Merci de votre intérêt pour contribuer à **Real-Time Forum** ! Ce document explique comment participer au développement du projet.
+## Table of contents
 
----
-
-## Table des matières
-
-- [Code de conduite](#code-de-conduite)
-- [Comment contribuer](#comment-contribuer)
-- [Signaler un bug](#signaler-un-bug)
-- [Proposer une fonctionnalité](#proposer-une-fonctionnalité)
-- [Soumettre du code](#soumettre-du-code)
-- [Standards de code](#standards-de-code)
-- [Conventions de commit](#conventions-de-commit)
-- [Processus de review](#processus-de-review)
+- [How to contribute](#how-to-contribute)
+- [Branch strategy](#branch-strategy)
+- [Commit conventions](#commit-conventions)
+- [Code standards](#code-standards)
+- [PR checklist](#pr-checklist)
 
 ---
 
-## Code de conduite
-
-Ce projet est développé dans un esprit de collaboration et de respect. Nous attendons de tous les contributeurs qu'ils :
-
-- Soient respectueux et bienveillants
-- Acceptent les critiques constructives
-- Se concentrent sur ce qui est le mieux pour le projet
-- Fassent preuve d'empathie envers les autres membres
-
----
-
-## Comment contribuer
-
-### Types de contributions
-
-| Type              | Description                                       |
-| ----------------- | ------------------------------------------------- |
-| **Bug fix**       | Correction d'un bug existant                      |
-| **Feature**       | Ajout d'une nouvelle fonctionnalité               |
-| **Documentation** | Amélioration de la documentation                  |
-| **Refactoring**   | Amélioration du code sans changer le comportement |
-| **Design**        | Création de sprites ou assets graphiques          |
-
----
-
-## Signaler un bug
-
-Avant de signaler un bug :
-
-1. **Vérifiez** que le bug n'a pas déjà été signalé
-2. **Testez** avec la dernière version du code
-3. **Reproduisez** le bug de manière consistante
-
-### Template de rapport de bug
-
-```markdown
-## Description du bug
-
-[Description claire et concise du problème]
-
-## Étapes pour reproduire
-
-1. Aller sur '...'
-2. Cliquer sur '...'
-3. Observer l'erreur
-
-## Comportement attendu
-
-[Ce qui devrait se passer]
-
-## Comportement actuel
-
-[Ce qui se passe réellement]
-
-## Environnement
-
-- Navigateur : [Chrome/Firefox/Edge]
-- Version : [ex: 120.0]
-- OS : [Windows/macOS/Linux]
-- Go version : [ex: 1.22]
-
-## Captures d'écran
-
-[Si applicable]
-
-## Logs console / serveur
-
-[Erreurs affichées dans la console F12 ou dans le terminal Go]
-```
-
----
-
-## Proposer une fonctionnalité
-
-### Avant de proposer
-
-- Vérifiez le [README](../README.md) pour voir si c'est déjà prévu
-- Assurez-vous que la fonctionnalité correspond à la vision du projet (forum temps réel, pas de framework frontend)
-
-### Template de proposition
-
-```markdown
-## Résumé
-
-[Description courte de la fonctionnalité]
-
-## Motivation
-
-[Pourquoi cette fonctionnalité serait utile ?]
-
-## Description détaillée
-
-[Comment devrait-elle fonctionner ?]
-
-## Alternatives considérées
-
-[Autres approches possibles]
-
-## Impact technique
-
-[Fichiers/systèmes affectés — backend Go, frontend JS, DB SQLite]
-```
-
----
-
-## Soumettre du code
-
-### Workflow Git
+## How to contribute
 
 ```bash
-# 1. Cloner le repo
-git clone https://zone01normandie.org/git/kloichot/real-time-forum.git
-cd real-time-forum
+# 1. Clone the repo
+git clone https://zone01normandie.org/git/kloichot/social-network.git
+cd social-network
 
-# 2. Se placer sur dev (toujours partir de dev)
+# 2. Always branch from dev
 git checkout dev
 git pull origin dev
 
-# 3. Créer une branche selon la convention de nommage
-git checkout -b feat/nom-de-la-feature
+# 3. Create a branch following naming conventions
+git checkout -b feat/your-feature-name
 
-# 4. Faire vos modifications, un commit par changement logique
-git add chemin/vers/fichier
-git commit -m "feat(scope): description du changement"
+# 4. Commit one logical change at a time
+git add path/to/file
+git commit -m "feat(scope): short description"
 
-# 5. Push la branche
-git push --set-upstream origin feat/nom-de-la-feature
-
-# 6. Créer une Pull Request vers dev via l'interface Gitea
+# 5. Push and open a Pull Request toward dev
+git push --set-upstream origin feat/your-feature-name
 ```
 
-### Stratégie de branches
+---
+
+## Branch strategy
 
 ```
 main
- └── dev  ← branche principale de développement
-      ├── feat/nom-feature
-      ├── fix/nom-bug
-      ├── refactor/nom-refacto
-      └── docs/nom-doc
+ └── dev  ← main development branch
+      ├── feat/feature-name
+      ├── fix/bug-name
+      ├── refactor/scope
+      └── docs/topic
 ```
 
-**Règles :**
+- Never work directly on `main` or `dev`
+- Every branch starts from `dev` and comes back via PR
+- `main` only receives stable, validated merges from `dev`
 
-- On ne travaille **jamais directement sur `main` ou `dev`**
-- Toute branche part de `dev` et y revient via PR
-- `main` ne reçoit que des merges stables et validés depuis `dev`
+### Branch naming
 
-### Nommage des branches
+| Prefix      | Usage                       | Example              |
+|-------------|-----------------------------|----------------------|
+| `feat/`     | New feature                 | `feat/followers`     |
+| `fix/`      | Bug fix                     | `fix/session-expiry` |
+| `refactor/` | Refactoring                 | `refactor/ws-hub`    |
+| `docs/`     | Documentation only          | `docs/contributing`  |
+| `chore/`    | Maintenance (deps, config)  | `chore/update-deps`  |
 
-| Préfixe     | Usage                                          | Exemple              |
-| ----------- | ---------------------------------------------- | -------------------- |
-| `feat/`     | Nouvelle fonctionnalité                        | `feat/websocket`     |
-| `fix/`      | Correction de bug                              | `fix/session-expiry` |
-| `refactor/` | Refactoring ou suppression de code mort        | `refactor/cleanup`   |
-| `docs/`     | Documentation uniquement                       | `docs/contributing`  |
-| `chore/`    | Tâches de maintenance (dépendances, config...) | `chore/update-deps`  |
-
-> Le nom après le préfixe doit être en **kebab-case** (minuscules, tirets), court et descriptif.
+Branch names must be **kebab-case** (lowercase, hyphens), short and descriptive.
 
 ---
 
-## Standards de code
+## Commit conventions
 
-### Go (Backend)
-
-- Suivre les conventions Go standard (`gofmt`)
-- Nommage : `camelCase` pour les variables locales, `PascalCase` pour les exports
-- Architecture en 4 couches : `domain` → `repository` → `service` → `handler`
-- Handlers dans `internal/api/`, logique métier dans `internal/services/`, accès DB dans `internal/repositories/`
-- Toujours vérifier les erreurs retournées
-- Packages autorisés : stdlib Go, `gorilla/websocket`, `sqlite3`, `bcrypt`, `gofrs/uuid`
-
-### JavaScript (Frontend)
-
-- Vanilla JS uniquement — aucun framework (React, Vue, etc.)
-- Nommage : `camelCase` pour fonctions et variables
-- Fonctions de rendu préfixées `render*` (ex: `renderFeed`, `renderPostDetail`)
-- Fonctions API préfixées `api*` (ex: `apiLogin`, `apiGetPosts`)
-
-### Commentaires Go
-
-- 1 ligne → `// commentaire`
-- 2 lignes ou plus :
-  ```go
-  /*
-  Première ligne.
-  Deuxième ligne.
-  */
-  ```
-- Tous les commentaires sont rédigés **en anglais**
-
-### Règles générales
-
-- **Indentation** : 4 espaces (JS), tabs (Go)
-- **Guillemets** : Simples `'` pour JS
-- **Point-virgule** : Obligatoire en JS
-- Pas de `console.log` laissés en production
-
----
-
-## Conventions de commit
-
-Nous utilisons les [Conventional Commits](https://www.conventionalcommits.org/).
+We follow [Conventional Commits](https://www.conventionalcommits.org/).
 
 ### Format
 
 ```
 <type>(<scope>): <description>
-
-[body optionnel]
 ```
 
 ### Types
 
-| Type       | Description                           |
-| ---------- | ------------------------------------- |
-| `feat`     | Nouvelle fonctionnalité               |
-| `fix`      | Correction de bug                     |
-| `docs`     | Documentation                         |
-| `style`    | Formatage (pas de changement de code) |
-| `refactor` | Refactoring                           |
-| `chore`    | Maintenance                           |
+| Type       | Description                       |
+|------------|-----------------------------------|
+| `feat`     | New feature                       |
+| `fix`      | Bug fix                           |
+| `docs`     | Documentation                     |
+| `refactor` | Refactoring, no behavior change   |
+| `chore`    | Maintenance                       |
+| `remove`   | Deleting unused code or files     |
+| `update`   | Updating existing file or config  |
 
-### Exemples
+### Examples
 
 ```bash
-# Nouvelle fonctionnalité
-git commit -m "feat(chat): support multiple simultaneous panels with per-panel state"
-
-# Correction de bug
-git commit -m "fix(chat): throttle only triggers when scrolled to top"
-
-# Documentation
-git commit -m "docs: mise à jour du CONTRIBUTING"
-
-# Refactoring
-git commit -m "refactor(posts): simplification de GetPosts avec jointure"
+git commit -m "feat(followers): add follow request for private profiles"
+git commit -m "fix(auth): handle expired session on page refresh"
+git commit -m "remove: category domain type, not needed in social-network"
+git commit -m "update: rename Go module from forum to social-network"
 ```
 
 ---
 
-## Processus de review
+## Code standards
 
-### Checklist avant PR
+### Go (Backend)
 
-- [ ] Le code suit les standards définis
-- [ ] Les commits suivent les conventions
-- [ ] Le serveur démarre sans erreur (`go run ./cmd/server/`)
-- [ ] Pas d'erreurs dans la console navigateur
-- [ ] La fonctionnalité est testée manuellement
-- [ ] Les packages utilisés sont autorisés (stdlib, gorilla/websocket, sqlite3, bcrypt, gofrs/uuid)
-- [ ] Aucun `console.log` de debug laissé dans le code
+- Follow standard Go conventions (`gofmt`)
+- Naming: `camelCase` for local variables, `PascalCase` for exports
+- Layered architecture: `domain` → `repository` → `service` → `handler`
+- Always check returned errors
+- Allowed packages: stdlib, `gorilla/websocket`, `golang-migrate`, `sqlite3`, `bcrypt`, `gofrs/uuid` or `google/uuid`
+- Comments written in **English**
 
-### Critères de review
+### React (Frontend)
 
-1. **Fonctionnalité** : Le code fait ce qu'il est censé faire
-2. **Sécurité** : Pas d'injection SQL, sessions correctement gérées, auth vérifiée sur les routes protégées
-3. **Lisibilité** : Code clair et cohérent avec l'existant
-4. **Maintenabilité** : Architecture cohérente (domain → repository → service → handler)
+- Components in `PascalCase` (e.g. `PostCard`, `UserProfile`)
+- Hooks prefixed with `use` (e.g. `useAuth`, `usePosts`)
+- API calls isolated in a dedicated service/api layer
+- No inline styles — use CSS modules or a consistent styling approach
 
----
+### General
 
-## Contact
-
-Pour toute question :
-
-- Ouvrez une issue sur le [dépôt](https://zone01normandie.org/git/kloichot/real-time-forum)
-- Contactez les mainteneurs via Zone01 Normandie
+- Indentation: tabs (Go), 2 spaces (JS/React)
+- No debug `console.log` left in production code
+- No commented-out code committed — use git history instead
 
 ---
 
-**Merci de contribuer à Real-Time Forum !**
+## PR checklist
+
+- [ ] Code follows the standards above
+- [ ] Commits follow conventions
+- [ ] Server starts without errors (`go run ./cmd/server/`)
+- [ ] Feature tested manually
+- [ ] No `console.log` left in the code
+- [ ] Allowed packages only
+- [ ] No SQL injection, sessions correctly handled, auth checked on protected routes
