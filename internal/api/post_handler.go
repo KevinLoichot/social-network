@@ -62,19 +62,6 @@ func (h *PostHandler) handleGet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// ?category=xx → filter by category name
-	if category := r.URL.Query().Get("category"); category != "" {
-
-		posts, err := h.postService.GetByCategory(category)
-		if err != nil {
-			http.Error(w, "error fetching posts", http.StatusInternalServerError)
-			return
-		}
-
-		writeJSON(w, posts)
-		return
-	}
-
 	// ?mine=true → posts created by the authenticated user
 	if r.URL.Query().Get("mine") == "true" {
 
@@ -133,9 +120,8 @@ func (h *PostHandler) handleCreate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req struct {
-		Title      string  `json:"title"`
-		Content    string  `json:"content"`
-		Categories []int64 `json:"categories"`
+		Title   string `json:"title"`
+		Content string `json:"content"`
 	}
 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -147,7 +133,6 @@ func (h *PostHandler) handleCreate(w http.ResponseWriter, r *http.Request) {
 		req.Title,
 		req.Content,
 		user.ID,
-		req.Categories,
 	)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
