@@ -32,7 +32,6 @@ func main() {
 	sessionRepository := repositories.NewSessionRepository(db)
 	postRepository := repositories.NewPostRepository(db)
 	commentRepository := repositories.NewCommentRepository(db)
-	categoryRepository := repositories.NewCategoryRepository(db)
 	reactionRepository := repositories.NewReactionRepository(db)
 
 	userService := services.NewUserService(userRepository)
@@ -40,7 +39,6 @@ func main() {
 	reactionService := services.NewReactionService(reactionRepository)
 	postService := services.NewPostService(postRepository, reactionService)
 	commentService := services.NewCommentService(commentRepository, reactionService)
-	categoryService := services.NewCategoryService(categoryRepository)
 	messageRepository := repositories.NewMessageRepository(db)
 	messageService := services.NewMessageService(messageRepository)
 
@@ -53,7 +51,6 @@ func main() {
 		authService,
 		postService,
 		commentService,
-		categoryService,
 		reactionService,
 		messageService)
 
