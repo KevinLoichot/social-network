@@ -100,20 +100,6 @@ func (s *postService) GetMyPosts(userID int64) ([]domain.Post, error) {
 	return posts, nil
 }
 
-// GetByCategory returns all posts in the given category, with reaction counts.
-func (s *postService) GetByCategory(name string) ([]domain.Post, error) {
-	posts, err := s.postRepo.GetByCategory(name)
-	if err != nil {
-		return nil, err
-	}
-
-	if err := s.hydrateReactions(posts); err != nil {
-		return nil, err
-	}
-
-	return posts, nil
-}
-
 // GetMyLikedPosts returns all posts liked by the given user, with reaction counts.
 func (s *postService) GetMyLikedPosts(userID int64) ([]domain.Post, error) {
 	posts, err := s.postRepo.GetLikedByUser(userID)
@@ -128,8 +114,8 @@ func (s *postService) GetMyLikedPosts(userID int64) ([]domain.Post, error) {
 	return posts, nil
 }
 
-// Create validates inputs and inserts a new post linked to the given categories.
-func (s *postService) Create(title, content string, userID int64, categories []int64) error {
+// Create validates inputs and inserts a new post.
+func (s *postService) Create(title, content string, userID int64) error {
 	if title == "" {
 		return fmt.Errorf("title cannot be empty")
 	}
@@ -137,5 +123,5 @@ func (s *postService) Create(title, content string, userID int64, categories []i
 		return fmt.Errorf("content cannot be empty")
 	}
 
-	return s.postRepo.Insert(title, content, userID, categories)
+	return s.postRepo.Insert(title, content, userID)
 }
