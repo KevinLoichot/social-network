@@ -1,49 +1,39 @@
-# Pour construire l'image du docker :
-# docker compose up -d --build --remove-orphans --force-recreate <forum>
-#-Lance le docker compose dans le document.
-#------------------- lance en detach mod, en arrière plan, évite d'immobiliser le terminal mobilisé.
-#----------------------- build l'image.
-#------------------------------- supprime les dockers qui tournent déjà.
+# Start both containers:
+# docker compose -f docker/docker-compose.yml up --build
+#
+# Stop:
+# docker compose -f docker/docker-compose.yml down
 
-#si dans `/docker`:
-#docker-compose up --build
-
-#si à la racine:
-#docker-compose -f docker/docker-compose.yml up --build
-
-
-
-# Si l'image du container est déjà créée, pour lancer le container :
-# docker start <nom de l'image>
-
-# Pour arrêter un container actif.
-# docker stop <nom de l'image>
-
-# Créé un réseau de containers, où les containers peuvent communiquer.
-networks: 
-  web: 
-# external: true # /!\ Option à commenter si le réseau exite déjà. Sinon l'absence de cette option va créer le réseau.
+networks:
+  web:
 
 services:
-  real-time-forum:  
-    #image: golang:1.22.2 # Seconde manière de faire.
-    build: 
-      context: ..  # Le contexte de build = racine du projet
-      dockerfile: docker/Dockerfile # va chercher le fichier dockerfile pour construire l'image
-    container_name: real-time-forum
-    restart: unless-stopped # Si l'image plante, elle redémarre automatiquement sauf arrêt manuel.
-    init: true # Gère correctement les signaux (utile pour PID 1 dans les conteneurs)
-    volumes: 
-      - ../web:/app/web
-      - ${FORUM_DB_PATH_HOST}:${FORUM_DB_PATH_CONTAINER}
-    # localisation de la BDD au niveau local
-    # --------------------- localisation de la BDD dans le container
-    # aurait pû être:
-    #- ../${FORUM_DB_PATH}:/app/${FORUM_DB_PATH}
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: social-network-backend
+    restart: unless-stopped
+    init: true # Handles signals correctly (useful for PID 1 in containers)
+    volumes:
+      - ${SOCIAL_NETWORK_DB_PATH_HOST}:${SOCIAL_NETWORK_DB_PATH_CONTAINER}
     ports:
-      - ${SERVER_PORT}:${SERVER_PORT} # le premier c'est le port du pec, le second c'est celui du container
-    networks: 
-      - web # Connection du container à un réseau Docker nommé web.
+      - ${SERVER_PORT}:${SERVER_PORT}
+    networks:
+      - web
     environment:
       - SERVER_PORT=${SERVER_PORT}
-      - FORUM_DB_PATH=${FORUM_DB_PATH}
+      - SOCIAL_NETWORK_DB_PATH=${SOCIAL_NETWORK_DB_PATH}
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: social-network-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    networks:
+      - web
+    depends_on:
+      - backend
