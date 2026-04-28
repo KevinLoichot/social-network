@@ -2,7 +2,7 @@ package repositories
 
 import (
 	"database/sql"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 )
 
 type messageRepository struct {

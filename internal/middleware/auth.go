@@ -2,7 +2,7 @@ package middleware
 
 import (
 	"context"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 	"net/http"
 )
 

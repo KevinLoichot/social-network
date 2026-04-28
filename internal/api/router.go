@@ -1,9 +1,9 @@
 package api
 
 import (
-	"forum/internal/domain"
-	"forum/internal/middleware"
-	"forum/internal/ws"
+	"social-network/internal/domain"
+	"social-network/internal/middleware"
+	"social-network/internal/ws"
 	"net/http"
 	"strings"
 )

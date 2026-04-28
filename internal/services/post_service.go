@@ -2,7 +2,7 @@ package services
 
 import (
 	"fmt"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 )
 
 type postService struct {

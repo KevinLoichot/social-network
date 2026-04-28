@@ -1,10 +1,10 @@
 package main
 
 import (
-	"forum/internal/api"
-	"forum/internal/config"
-	"forum/internal/repositories"
-	"forum/internal/services"
+	"social-network/internal/api"
+	"social-network/internal/config"
+	"social-network/internal/repositories"
+	"social-network/internal/services"
 	"log"
 	"net/http"
 	"os"

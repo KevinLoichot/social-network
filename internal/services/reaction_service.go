@@ -1,7 +1,7 @@
 package services
 
 import (
-	"forum/internal/domain"
+	"social-network/internal/domain"
 )
 
 type reactionService struct {

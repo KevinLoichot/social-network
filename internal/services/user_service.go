@@ -2,7 +2,7 @@ package services
 
 import (
 	"errors"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 
 	"golang.org/x/crypto/bcrypt"
 )

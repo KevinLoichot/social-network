@@ -1,7 +1,7 @@
 package ws
 
 import (
-	"forum/internal/domain"
+	"social-network/internal/domain"
 	"net/http"
 
 	"github.com/gorilla/websocket"

@@ -2,7 +2,7 @@ package ws
 
 import (
 	"encoding/json"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 	"log"
 
 	"github.com/gorilla/websocket"

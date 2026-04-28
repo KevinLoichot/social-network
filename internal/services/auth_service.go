@@ -4,7 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"errors"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 	"time"
 
 	"golang.org/x/crypto/bcrypt"

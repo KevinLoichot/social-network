@@ -3,7 +3,7 @@ package repositories
 import (
 	"database/sql"
 	"fmt"
-	"forum/internal/domain"
+	"social-network/internal/domain"
 	"strings"
 )
 

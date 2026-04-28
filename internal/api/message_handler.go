@@ -1,8 +1,8 @@
 package api
 
 import (
-	"forum/internal/domain"
-	"forum/internal/middleware"
+	"social-network/internal/domain"
+	"social-network/internal/middleware"
 	"net/http"
 	"strconv"
 )

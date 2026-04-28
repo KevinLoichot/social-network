@@ -2,8 +2,8 @@ package api
 
 import (
 	"encoding/json"
-	"forum/internal/domain"
-	"forum/internal/middleware"
+	"social-network/internal/domain"
+	"social-network/internal/middleware"
 	"net/http"
 )
 

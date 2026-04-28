@@ -1,6 +1,6 @@
 package services
 
-import "forum/internal/domain"
+import "social-network/internal/domain"
 
 type messageService struct {
 	messageRepo domain.MessageRepository

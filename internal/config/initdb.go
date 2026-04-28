@@ -2,7 +2,7 @@ package config
 
 import (
 	"database/sql"
-	"forum/internal/repositories"
+	"social-network/internal/repositories"
 	"os"
 
 	"log"
