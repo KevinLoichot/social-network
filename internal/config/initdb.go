@@ -13,7 +13,7 @@ import (
 // InitDB opens the SQLite database, verifies the connection, and runs pending migrations.
 func InitDB() *sql.DB {
 	// Open the database connection
-	dbPath := os.Getenv("FORUM_DB_PATH")
+	dbPath := os.Getenv("SOCIAL_NETWORK_DB_PATH")
 	db, err := sql.Open("sqlite3", dbPath)
 	if err != nil {
 		log.Fatal("❌ error opening database:", err)
