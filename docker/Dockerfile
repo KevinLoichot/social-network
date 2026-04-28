@@ -2,15 +2,15 @@ FROM golang:1.24.0
 
 WORKDIR /app
 
-# Importation des dépendances.
+# Download dependencies
 COPY go.mod go.sum ./
 RUN go mod download
 
-# Copie du code source.
+# Copy source code
 COPY . .
 
-# Docker compile.
-RUN go build -o real-time-forum ./cmd/server
+# Build the binary
+RUN go build -o social-network ./cmd/server
 
-# Lancement de l'éxécutable.
-CMD ["./real-time-forum"]
+# Run the binary
+CMD ["./social-network"]
