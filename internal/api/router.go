@@ -14,7 +14,6 @@ func Router(
 	authService domain.AuthService,
 	postService domain.PostService,
 	commentService domain.CommentService,
-	categoryService domain.CategoryService,
 	reactionService domain.ReactionService,
 	messageService domain.MessageService,
 ) http.Handler {
@@ -25,7 +24,6 @@ func Router(
 	authHandler := NewAuthHandler(userService, authService)
 	postHandler := NewPostHandler(postService)
 	commentHandler := NewCommentHandler(commentService)
-	categoryHandler := NewCategoryHandler(categoryService)
 	reactionHandler := NewReactionHandler(reactionService)
 	messageHandler := NewMessageHandler(messageService)
 	// Middleware
@@ -40,8 +38,6 @@ func Router(
 	mux.HandleFunc("/api/posts", authMiddleware.InjectUser(postHandler.HandlePosts))
 	// Comment routes
 	mux.HandleFunc("/api/comments", authMiddleware.InjectUser(commentHandler.HandleComments))
-	// Category routes
-	mux.HandleFunc("/api/categories", categoryHandler.HandleCategories)
 	// Reaction routes
 	mux.HandleFunc("/api/reactions", authMiddleware.RequireAuth(reactionHandler.HandleReaction))
 	// Message routes
