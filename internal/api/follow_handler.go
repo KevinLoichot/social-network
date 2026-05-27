@@ -112,3 +112,35 @@ func (h *FollowHandler) HandleAcceptFollow(w http.ResponseWriter, r *http.Reques
 
 	writeJSON(w, map[string]string{"message": "follow accepted"})
 }
+
+// HandleDeclineFollow handles POST /api/follow/decline?id=:followId — decline a follow request.
+func (h *FollowHandler) HandleDeclineFollow(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	requester, ok := middleware.GetUserFromContext(r.Context())
+	if !ok {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	idStr := r.URL.Query().Get("id")
+	if idStr == "" {
+		http.Error(w, "missing id", http.StatusBadRequest)
+		return
+	}
+	followID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.Error(w, "invalid id", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.followService.DeclineFollow(followID, requester.ID); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, map[string]string{"message": "follow declined"})
+}
