@@ -17,6 +17,7 @@ func Router(
 	reactionService domain.ReactionService,
 	messageService domain.MessageService,
 	followService domain.FollowService,
+	groupService domain.GroupService,
 ) http.Handler {
 
 	mux := http.NewServeMux()
@@ -25,6 +26,7 @@ func Router(
 	authHandler := NewAuthHandler(userService, authService)
 	userHandler := NewUserHandler(userService, followService)
 	followHandler := NewFollowHandler(followService)
+	groupHandler := NewGroupHandler(groupService)
 	postHandler := NewPostHandler(postService)
 	commentHandler := NewCommentHandler(commentService)
 	reactionHandler := NewReactionHandler(reactionService)
@@ -79,6 +81,26 @@ func Router(
 
 		writeJSON(w, users)
 	}))
+
+	// Group routes
+	mux.HandleFunc("/api/groups", authMiddleware.InjectUser(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			if r.URL.Query().Get("id") != "" {
+				groupHandler.HandleGetGroup(w, r)
+			} else {
+				groupHandler.HandleGetGroups(w, r)
+			}
+		case http.MethodPost:
+			groupHandler.HandleCreateGroup(w, r)
+		default:
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		}
+	}))
+	mux.HandleFunc("/api/groups/invite", authMiddleware.RequireAuth(groupHandler.HandleInviteMember))
+	mux.HandleFunc("/api/groups/join", authMiddleware.RequireAuth(groupHandler.HandleRequestJoin))
+	mux.HandleFunc("/api/groups/members/accept", authMiddleware.RequireAuth(groupHandler.HandleAcceptMember))
+	mux.HandleFunc("/api/groups/members/decline", authMiddleware.RequireAuth(groupHandler.HandleDeclineMember))
 
 	// WebSocket — hub and /ws route
 	hub := ws.NewHub()
