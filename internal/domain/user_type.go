@@ -25,6 +25,7 @@ type UserRepository interface {
 	GetByUsername(username string) (*User, error)
 	GetByEmail(email string) (*User, error)
 	GetAll() ([]User, error)
+	UpdatePrivacy(userID int64, isPublic bool) error
 }
 
 // UserService defines the business logic interface for user management.

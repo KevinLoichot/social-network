@@ -66,6 +66,16 @@ func (r *userRepository) GetByUsername(username string) (*domain.User, error) {
 	return scanUser(row)
 }
 
+// UpdatePrivacy sets the is_public flag for a user.
+func (r *userRepository) UpdatePrivacy(userID int64, isPublic bool) error {
+	val := 0
+	if isPublic {
+		val = 1
+	}
+	_, err := r.db.Exec("UPDATE users SET is_public = ? WHERE id = ?", val, userID)
+	return err
+}
+
 // GetAll returns all users (id and username only — used for listings).
 func (r *userRepository) GetAll() ([]domain.User, error) {
 	rows, err := r.db.Query("SELECT id, username FROM users")
