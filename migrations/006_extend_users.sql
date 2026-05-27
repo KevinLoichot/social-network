@@ -1,6 +1,6 @@
--- Extend users table with profile fields required by the audit
-ALTER TABLE users ADD COLUMN first_name TEXT NOT NULL DEFAULT '';
-ALTER TABLE users ADD COLUMN last_name  TEXT NOT NULL DEFAULT '';
+-- Extend users table with profile fields required by the audit.
+-- Note: first_name and last_name were already added in migration 004.
+-- age and gender (added in 004) are kept in DB but no longer used in the domain.
 ALTER TABLE users ADD COLUMN date_of_birth TEXT NOT NULL DEFAULT '';
 ALTER TABLE users ADD COLUMN avatar    TEXT;
 ALTER TABLE users ADD COLUMN nickname  TEXT;
