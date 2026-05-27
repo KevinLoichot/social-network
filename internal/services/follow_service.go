@@ -76,3 +76,18 @@ func (s *followService) DeclineFollow(followID, targetUserID int64) error {
 	}
 	return s.repo.Delete(followID)
 }
+
+// GetFollowers returns all accepted followers of userID.
+func (s *followService) GetFollowers(userID int64) ([]domain.Follow, error) {
+	return s.repo.GetFollowers(userID)
+}
+
+// GetFollowing returns all accepted users that userID follows.
+func (s *followService) GetFollowing(userID int64) ([]domain.Follow, error) {
+	return s.repo.GetFollowing(userID)
+}
+
+// IsFollowing returns true if followerID follows followingID (accepted).
+func (s *followService) IsFollowing(followerID, followingID int64) (bool, error) {
+	return s.repo.IsFollowing(followerID, followingID)
+}
