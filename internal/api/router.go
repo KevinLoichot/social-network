@@ -23,7 +23,7 @@ func Router(
 
 	// Handlers
 	authHandler := NewAuthHandler(userService, authService)
-	userHandler := NewUserHandler(userService)
+	userHandler := NewUserHandler(userService, followService)
 	followHandler := NewFollowHandler(followService)
 	postHandler := NewPostHandler(postService)
 	commentHandler := NewCommentHandler(commentService)
