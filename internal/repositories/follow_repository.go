@@ -10,7 +10,7 @@ type followRepository struct {
 }
 
 // NewFollowRepository creates a followRepository backed by the given database.
-func NewFollowRepository(db *sql.DB) *followRepository {
+func NewFollowRepository(db *sql.DB) domain.FollowRepository {
 	return &followRepository{db: db}
 }
 
