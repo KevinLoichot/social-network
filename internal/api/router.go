@@ -22,6 +22,7 @@ func Router(
 
 	// Handlers
 	authHandler := NewAuthHandler(userService, authService)
+	userHandler := NewUserHandler(userService)
 	postHandler := NewPostHandler(postService)
 	commentHandler := NewCommentHandler(commentService)
 	reactionHandler := NewReactionHandler(reactionService)
@@ -45,6 +46,8 @@ func Router(
 	mux.HandleFunc("/api/messages/conversations", authMiddleware.RequireAuth(messageHandler.HandleConversations))
 	mux.HandleFunc("/api/messages/read", authMiddleware.RequireAuth(messageHandler.HandleMarkRead))
 	// Users routes
+	mux.HandleFunc("/api/users/privacy", authMiddleware.RequireAuth(userHandler.PatchPrivacy))
+	mux.HandleFunc("/api/users/profile", authMiddleware.InjectUser(userHandler.GetProfile))
 	mux.HandleFunc("/api/users", authMiddleware.RequireAuth(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
