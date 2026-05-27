@@ -72,3 +72,29 @@ func (r *followRepository) Delete(id int64) error {
 	_, err := r.db.Exec(`DELETE FROM follows WHERE id = ?`, id)
 	return err
 }
+
+// scanFollows reads multiple follow rows from a Rows result.
+func scanFollows(rows *sql.Rows) ([]domain.Follow, error) {
+	var follows []domain.Follow
+	for rows.Next() {
+		var f domain.Follow
+		if err := rows.Scan(&f.ID, &f.FollowerID, &f.FollowingID, &f.Status, &f.CreatedAt); err != nil {
+			return nil, err
+		}
+		follows = append(follows, f)
+	}
+	return follows, nil
+}
+
+// GetFollowers returns all accepted follows where following_id = userID.
+func (r *followRepository) GetFollowers(userID int64) ([]domain.Follow, error) {
+	rows, err := r.db.Query(
+		`SELECT id, follower_id, following_id, status, created_at FROM follows WHERE following_id = ? AND status = 'accepted'`,
+		userID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	return scanFollows(rows)
+}
