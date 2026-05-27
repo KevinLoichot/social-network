@@ -151,3 +151,63 @@ func (h *GroupHandler) HandleRequestJoin(w http.ResponseWriter, r *http.Request)
 
 	writeJSON(w, map[string]string{"message": "join request sent"})
 }
+
+// HandleAcceptMember handles POST /api/groups/members/accept — accept invitation or join request.
+func (h *GroupHandler) HandleAcceptMember(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	actor, ok := middleware.GetUserFromContext(r.Context())
+	if !ok {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	var req struct {
+		GroupID      int64 `json:"groupId"`
+		TargetUserID int64 `json:"targetUserId"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.groupService.AcceptMember(req.GroupID, actor.ID, req.TargetUserID); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	writeJSON(w, map[string]string{"message": "member accepted"})
+}
+
+// HandleDeclineMember handles POST /api/groups/members/decline — decline invitation or join request.
+func (h *GroupHandler) HandleDeclineMember(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	actor, ok := middleware.GetUserFromContext(r.Context())
+	if !ok {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	var req struct {
+		GroupID      int64 `json:"groupId"`
+		TargetUserID int64 `json:"targetUserId"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.groupService.DeclineMember(req.GroupID, actor.ID, req.TargetUserID); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	writeJSON(w, map[string]string{"message": "member declined"})
+}
