@@ -98,3 +98,16 @@ func (r *followRepository) GetFollowers(userID int64) ([]domain.Follow, error) {
 	defer rows.Close()
 	return scanFollows(rows)
 }
+
+// GetFollowing returns all accepted follows where follower_id = userID.
+func (r *followRepository) GetFollowing(userID int64) ([]domain.Follow, error) {
+	rows, err := r.db.Query(
+		`SELECT id, follower_id, following_id, status, created_at FROM follows WHERE follower_id = ? AND status = 'accepted'`,
+		userID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	return scanFollows(rows)
+}
