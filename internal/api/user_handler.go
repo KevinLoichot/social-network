@@ -11,12 +11,13 @@ import (
 
 // UserHandler handles profile-related routes.
 type UserHandler struct {
-	userService domain.UserService
+	userService   domain.UserService
+	followService domain.FollowService
 }
 
-// NewUserHandler creates a UserHandler with the given user service.
-func NewUserHandler(us domain.UserService) *UserHandler {
-	return &UserHandler{userService: us}
+// NewUserHandler creates a UserHandler with the given user and follow services.
+func NewUserHandler(us domain.UserService, fs domain.FollowService) *UserHandler {
+	return &UserHandler{userService: us, followService: fs}
 }
 
 // profileResponse is the full profile payload (no password).
@@ -40,9 +41,9 @@ type basicProfileResponse struct {
 	IsPublic bool   `json:"isPublic"`
 }
 
-// GetProfile handles GET /api/users?id=:id
-// Returns full profile if public or if the requester is the owner.
-// Returns basic info only if the profile is private (follower check added in feat/followers).
+// GetProfile handles GET /api/users/profile?id=:id
+// Returns full profile if public, if the requester is the owner, or if the requester follows the target.
+// Returns basic info only if the profile is private and requester is not a follower.
 func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -70,7 +71,12 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 	requester, _ := middleware.GetUserFromContext(r.Context())
 	isOwner := requester != nil && requester.ID == target.ID
 
-	if !target.IsPublic && !isOwner {
+	isFollower := false
+	if requester != nil && !isOwner {
+		isFollower, _ = h.followService.IsFollowing(requester.ID, target.ID)
+	}
+
+	if !target.IsPublic && !isOwner && !isFollower {
 		writeJSON(w, basicProfileResponse{
 			ID:       target.ID,
 			Username: target.Username,

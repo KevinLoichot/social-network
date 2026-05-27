@@ -70,26 +70,25 @@ Legend: `[x]` done · `[ ]` to do · `[~]` partial / needs adaptation
 ### Backend (Kevin)
 
 **Migration**
-- [ ] New migration `007_followers.sql`:
+- [x] New migration `007_followers.sql`:
   - Table `follows`: `id`, `follower_id`, `following_id`, `status TEXT CHECK(status IN ('pending','accepted'))`, `created_at`
   - UNIQUE(follower_id, following_id)
 
 **Domain**
-- [ ] `Follow` struct: `ID`, `FollowerID`, `FollowingID`, `Status`, `CreatedAt`
-- [ ] `FollowRepository` interface: `Create`, `GetByIDs`, `UpdateStatus`, `Delete`, `GetFollowers(userID)`, `GetFollowing(userID)`
-- [ ] `FollowService` interface: `Follow`, `Unfollow`, `AcceptFollow`, `DeclineFollow`, `GetFollowers`, `GetFollowing`
+- [x] `Follow` struct: `ID`, `FollowerID`, `FollowingID`, `Status`, `CreatedAt`
+- [x] `FollowRepository` interface: `Create`, `GetByIDs`, `GetByID`, `UpdateStatus`, `Delete`, `GetFollowers`, `GetFollowing`, `IsFollowing`
+- [x] `FollowService` interface: `Follow`, `Unfollow`, `AcceptFollow`, `DeclineFollow`, `GetFollowers`, `GetFollowing`, `IsFollowing`
 
 **Routes**
-- [ ] `POST /api/follow` — follow a user
-  - If target is public → insert with `status='accepted'` directly (auto-follow)
-  - If target is private → insert with `status='pending'` (follow request)
-- [ ] `DELETE /api/follow/:id` — unfollow
-- [ ] `POST /api/follow/:id/accept` — accept a follow request (target user only)
-- [ ] `POST /api/follow/:id/decline` — decline a follow request (target user only)
-- [ ] `GET /api/users/:id/followers` — list followers of a user
-- [ ] `GET /api/users/:id/following` — list users followed by a user
+- [x] `POST /api/follow` — follow a user (auto-accept if public, pending if private)
+- [x] `DELETE /api/follow?id=:followId` — unfollow
+- [x] `POST /api/follow/accept?id=:followId` — accept a follow request (target user only)
+- [x] `POST /api/follow/decline?id=:followId` — decline a follow request (target user only)
+- [x] `GET /api/users/followers?id=:userId` — list followers of a user
+- [x] `GET /api/users/following?id=:userId` — list users followed by a user
 
 **Profile visibility enforcement**
+- [x] `GET /api/users/profile?id=:id` — returns basic info if private and requester is not a follower
 - [ ] `GET /api/users/:id/posts` — return posts only if requester is allowed (public profile OR follower)
 
 ---
