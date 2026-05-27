@@ -92,3 +92,62 @@ func (h *GroupHandler) HandleGetGroup(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, group)
 }
+
+// HandleInviteMember handles POST /api/groups/invite — invite a user to a group.
+func (h *GroupHandler) HandleInviteMember(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	inviter, ok := middleware.GetUserFromContext(r.Context())
+	if !ok {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	var req struct {
+		GroupID      int64 `json:"groupId"`
+		TargetUserID int64 `json:"targetUserId"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.groupService.InviteMember(req.GroupID, inviter.ID, req.TargetUserID); err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	writeJSON(w, map[string]string{"message": "invitation sent"})
+}
+
+// HandleRequestJoin handles POST /api/groups/join — request to join a group.
+func (h *GroupHandler) HandleRequestJoin(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	user, ok := middleware.GetUserFromContext(r.Context())
+	if !ok {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	var req struct {
+		GroupID int64 `json:"groupId"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.groupService.RequestJoin(req.GroupID, user.ID); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, map[string]string{"message": "join request sent"})
+}
