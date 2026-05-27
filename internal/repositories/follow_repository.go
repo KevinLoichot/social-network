@@ -30,3 +30,25 @@ func (r *followRepository) Create(follow *domain.Follow) error {
 	follow.ID = id
 	return nil
 }
+
+// scanFollow reads a full follow row from a QueryRow result.
+func scanFollow(row *sql.Row) (*domain.Follow, error) {
+	f := &domain.Follow{}
+	err := row.Scan(&f.ID, &f.FollowerID, &f.FollowingID, &f.Status, &f.CreatedAt)
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return f, nil
+}
+
+// GetByIDs retrieves a follow by follower and following IDs. Returns nil, nil if not found.
+func (r *followRepository) GetByIDs(followerID, followingID int64) (*domain.Follow, error) {
+	row := r.db.QueryRow(
+		`SELECT id, follower_id, following_id, status, created_at FROM follows WHERE follower_id = ? AND following_id = ?`,
+		followerID, followingID,
+	)
+	return scanFollow(row)
+}
