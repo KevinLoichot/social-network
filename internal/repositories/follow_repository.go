@@ -111,3 +111,13 @@ func (r *followRepository) GetFollowing(userID int64) ([]domain.Follow, error) {
 	defer rows.Close()
 	return scanFollows(rows)
 }
+
+// IsFollowing returns true if an accepted follow exists from followerID to followingID.
+func (r *followRepository) IsFollowing(followerID, followingID int64) (bool, error) {
+	var count int
+	err := r.db.QueryRow(
+		`SELECT COUNT(*) FROM follows WHERE follower_id = ? AND following_id = ? AND status = 'accepted'`,
+		followerID, followingID,
+	).Scan(&count)
+	return count > 0, err
+}
