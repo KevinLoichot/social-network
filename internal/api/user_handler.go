@@ -1,7 +1,11 @@
 package api
 
 import (
+	"net/http"
+	"strconv"
+
 	"social-network/internal/domain"
+	"social-network/internal/middleware"
 )
 
 // UserHandler handles profile-related routes.
@@ -33,4 +37,57 @@ type basicProfileResponse struct {
 	Username string `json:"userName"`
 	Avatar   string `json:"avatar"`
 	IsPublic bool   `json:"isPublic"`
+}
+
+// GetProfile handles GET /api/users?id=:id
+// Returns full profile if public or if the requester is the owner.
+// Returns basic info only if the profile is private (follower check added in feat/followers).
+func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	idStr := r.URL.Query().Get("id")
+	if idStr == "" {
+		http.Error(w, "missing id", http.StatusBadRequest)
+		return
+	}
+
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.Error(w, "invalid id", http.StatusBadRequest)
+		return
+	}
+
+	target, err := h.userService.GetByID(id)
+	if err != nil || target == nil {
+		http.Error(w, "user not found", http.StatusNotFound)
+		return
+	}
+
+	requester, _ := middleware.GetUserFromContext(r.Context())
+	isOwner := requester != nil && requester.ID == target.ID
+
+	if !target.IsPublic && !isOwner {
+		writeJSON(w, basicProfileResponse{
+			ID:       target.ID,
+			Username: target.Username,
+			Avatar:   target.Avatar,
+			IsPublic: target.IsPublic,
+		})
+		return
+	}
+
+	writeJSON(w, profileResponse{
+		ID:          target.ID,
+		Username:    target.Username,
+		FirstName:   target.FirstName,
+		LastName:    target.LastName,
+		DateOfBirth: target.DateOfBirth,
+		Avatar:      target.Avatar,
+		Nickname:    target.Nickname,
+		AboutMe:     target.AboutMe,
+		IsPublic:    target.IsPublic,
+	})
 }
