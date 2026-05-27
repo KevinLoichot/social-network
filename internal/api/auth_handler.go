@@ -129,15 +129,38 @@ func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// Me handles GET /api/me — returns the currently authenticated user.
+// Me handles GET /api/me — returns the currently authenticated user (password excluded).
 func (h *AuthHandler) Me(w http.ResponseWriter, r *http.Request) {
-
 	user, ok := middleware.GetUserFromContext(r.Context())
 	if !ok {
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
 		return
 	}
 
+	resp := struct {
+		ID          int64  `json:"id"`
+		Username    string `json:"userName"`
+		Email       string `json:"email"`
+		FirstName   string `json:"firstName"`
+		LastName    string `json:"lastName"`
+		DateOfBirth string `json:"dateOfBirth"`
+		Avatar      string `json:"avatar"`
+		Nickname    string `json:"nickname"`
+		AboutMe     string `json:"aboutMe"`
+		IsPublic    bool   `json:"isPublic"`
+	}{
+		ID:          user.ID,
+		Username:    user.Username,
+		Email:       user.Email,
+		FirstName:   user.FirstName,
+		LastName:    user.LastName,
+		DateOfBirth: user.DateOfBirth,
+		Avatar:      user.Avatar,
+		Nickname:    user.Nickname,
+		AboutMe:     user.AboutMe,
+		IsPublic:    user.IsPublic,
+	}
+
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(user)
+	json.NewEncoder(w).Encode(resp)
 }
