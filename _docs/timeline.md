@@ -107,32 +107,24 @@ Legend: `[x]` done · `[ ]` to do · `[~]` partial / needs adaptation
 ### Backend (Kevin)
 
 **Migration**
-- [ ] New migration `008_posts_privacy.sql`:
+- [x] New migration `008_posts_privacy.sql`:
   - Add `privacy TEXT NOT NULL DEFAULT 'public' CHECK(privacy IN ('public','almost_private','private'))` to `posts`
   - Add `image_path TEXT` to `posts` (nullable)
   - Add `image_path TEXT` to `comments` (nullable)
   - New table `post_allowed_users`: `post_id`, `user_id` (for `privacy='private'` user selection)
 
 **Posts — adapt existing**
-- [~] Post handler/service/repository already exist
-- [ ] `POST /api/posts` — accept `privacy` field + optional image upload
-  - `public`: visible to all
-  - `almost_private`: visible to followers only
-  - `private`: visible only to a list of selected users (send `allowed_user_ids[]` in request)
-- [ ] Store image in `./web/img/posts/`, save path in DB
-- [ ] `GET /api/posts` — feed respects privacy rules:
-  - public posts: visible to everyone
-  - almost_private: visible if requester follows the author
-  - private: visible only if requester is in `post_allowed_users`
-- [ ] `GET /api/posts/:id` — same visibility check
+- [x] `POST /api/posts` — multipart form, accepts `privacy` + optional image upload
+- [x] Store image in `./web/img/posts/`, save path in DB
+- [x] `GET /api/posts` — feed respects privacy rules (public / almost_private / private)
+- [~] `GET /api/posts/:id` — no visibility check yet (to add if needed)
 
 **Comments — adapt existing**
-- [~] Comment handler/service/repository already exist
-- [ ] `POST /api/comments` — accept optional image upload, store in `./web/img/comments/`
-- [ ] Comments visible only if parent post is visible to requester
+- [x] `POST /api/comments` — multipart form, optional image upload stored in `./web/img/comments/`
+- [ ] Comments visibility gated on parent post visibility (to enforce in a future pass)
 
 **Image upload — shared helper**
-- [ ] Write a reusable `saveUploadedFile(r, fieldName, destDir, allowedExt)` helper used by posts, comments, register
+- [x] `saveUploadedFile` helper reused by posts, comments, register
 
 ---
 
