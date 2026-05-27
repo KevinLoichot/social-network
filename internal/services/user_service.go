@@ -17,7 +17,7 @@ func NewUserService(repo domain.UserRepository) domain.UserService {
 }
 
 // Register validates uniqueness of email and username, hashes the password, and creates a new user.
-func (s *userService) Register(username, email, password, firstName, lastName, gender string, age int) error {
+func (s *userService) Register(username, email, password, firstName, lastName, dateOfBirth, avatar, nickname, aboutMe string) error {
 	existingEmail, err := s.repo.GetByEmail(email)
 	if err == nil && existingEmail != nil {
 		return errors.New("❌ email already registered")
@@ -33,13 +33,16 @@ func (s *userService) Register(username, email, password, firstName, lastName, g
 	}
 
 	user := domain.User{
-		Username:  username,
-		Email:     email,
-		Password:  string(hashedPassword),
-		FirstName: firstName,
-		LastName:  lastName,
-		Age:       age,
-		Gender:    gender,
+		Username:    username,
+		Email:       email,
+		Password:    string(hashedPassword),
+		FirstName:   firstName,
+		LastName:    lastName,
+		DateOfBirth: dateOfBirth,
+		Avatar:      avatar,
+		Nickname:    nickname,
+		AboutMe:     aboutMe,
+		IsPublic:    true,
 	}
 
 	return s.repo.Create(&user)
