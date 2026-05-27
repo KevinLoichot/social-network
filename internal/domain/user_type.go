@@ -30,5 +30,6 @@ type UserRepository interface {
 // UserService defines the business logic interface for user management.
 type UserService interface {
 	Register(username, email, password, firstName, lastName, dateOfBirth, avatar, nickname, aboutMe string) error
+	GetByID(id int64) (*User, error)
 	List() ([]User, error)
 }

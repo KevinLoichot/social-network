@@ -48,6 +48,11 @@ func (s *userService) Register(username, email, password, firstName, lastName, d
 	return s.repo.Create(&user)
 }
 
+// GetByID returns a user by their ID.
+func (s *userService) GetByID(id int64) (*domain.User, error) {
+	return s.repo.GetByID(id)
+}
+
 // List sends the users list
 func (s *userService) List() ([]domain.User, error) {
 	return s.repo.GetAll()
