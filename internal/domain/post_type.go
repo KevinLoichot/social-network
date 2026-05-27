@@ -8,6 +8,8 @@ type Post struct {
 	Title     string    `json:"title"`
 	Content   string    `json:"content"`
 	UserName  string    `json:"userName"`
+	Privacy   string    `json:"privacy"`   // "public", "almost_private", "private"
+	ImagePath string    `json:"imagePath"` // optional image
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
 	Likes     int       `json:"likes"`
