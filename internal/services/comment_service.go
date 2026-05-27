@@ -63,8 +63,8 @@ func (s *commentService) GetByPostID(postID int64) ([]domain.Comment, error) {
 	return comments, nil
 }
 
-// Create validates inputs and inserts a new comment on the given post.
-func (s *commentService) Create(postID int64, content string, userID int64) error {
+// Create validates inputs and inserts a new comment with an optional image.
+func (s *commentService) Create(postID int64, content, imagePath string, userID int64) error {
 	if content == "" {
 		return fmt.Errorf("content cannot be empty")
 	}
@@ -72,5 +72,5 @@ func (s *commentService) Create(postID int64, content string, userID int64) erro
 		return fmt.Errorf("invalid post id")
 	}
 
-	return s.commentRepo.Insert(postID, content, userID)
+	return s.commentRepo.Insert(postID, content, imagePath, userID)
 }

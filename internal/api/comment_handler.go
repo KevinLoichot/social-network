@@ -2,11 +2,12 @@ package api
 
 import (
 	"encoding/json"
-	"social-network/internal/domain"
-	"social-network/internal/middleware"
 	"log"
 	"net/http"
 	"strconv"
+
+	"social-network/internal/domain"
+	"social-network/internal/middleware"
 )
 
 type CommentHandler struct {
@@ -64,7 +65,7 @@ func (h *CommentHandler) handleGet(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, comments)
 }
 
-// handleCreate handles POST /api/comments — creates a new comment for the authenticated user.
+// handleCreate handles POST /api/comments — creates a new comment (multipart/form-data).
 func (h *CommentHandler) handleCreate(w http.ResponseWriter, r *http.Request) {
 
 	user, ok := middleware.GetUserFromContext(r.Context())
@@ -73,22 +74,27 @@ func (h *CommentHandler) handleCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var req struct {
-		PostID  int64  `json:"post_id"`
-		Content string `json:"content"`
-	}
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, "invalid body", http.StatusBadRequest)
+	if err := r.ParseMultipartForm(10 << 20); err != nil {
+		http.Error(w, "invalid form data", http.StatusBadRequest)
 		return
 	}
 
-	err := h.commentService.Create(
-		req.PostID,
-		req.Content,
-		user.ID,
-	)
+	postIDStr := r.FormValue("post_id")
+	content := r.FormValue("content")
+
+	postID, err := strconv.ParseInt(postIDStr, 10, 64)
 	if err != nil {
+		http.Error(w, "invalid post_id", http.StatusBadRequest)
+		return
+	}
+
+	imagePath, err := saveUploadedFile(r, "image", "./web/img/comments", imageExts)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	if err := h.commentService.Create(postID, content, imagePath, user.ID); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
