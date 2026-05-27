@@ -20,6 +20,18 @@ type GroupMember struct {
 	CreatedAt time.Time `json:"createdAt"`
 }
 
+// GroupService defines the business logic interface for groups.
+type GroupService interface {
+	CreateGroup(title, description string, creatorID int64) error
+	GetGroup(id int64) (*Group, error)
+	GetGroups() ([]Group, error)
+	InviteMember(groupID, inviterID, targetUserID int64) error
+	RequestJoin(groupID, userID int64) error
+	AcceptMember(groupID, actorID, targetUserID int64) error
+	DeclineMember(groupID, actorID, targetUserID int64) error
+	IsMember(groupID, userID int64) (bool, error)
+}
+
 // GroupRepository defines the data access interface for groups.
 type GroupRepository interface {
 	Create(group *Group) error
