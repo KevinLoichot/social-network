@@ -144,3 +144,30 @@ func (h *FollowHandler) HandleDeclineFollow(w http.ResponseWriter, r *http.Reque
 
 	writeJSON(w, map[string]string{"message": "follow declined"})
 }
+
+// HandleGetFollowers handles GET /api/users/followers?id=:userId — list followers.
+func (h *FollowHandler) HandleGetFollowers(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	idStr := r.URL.Query().Get("id")
+	if idStr == "" {
+		http.Error(w, "missing id", http.StatusBadRequest)
+		return
+	}
+	userID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.Error(w, "invalid id", http.StatusBadRequest)
+		return
+	}
+
+	followers, err := h.followService.GetFollowers(userID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, followers)
+}
