@@ -107,7 +107,7 @@ func scanUser(row *sql.Row) (*domain.User, error) {
 
 // nullableString returns nil if s is empty, otherwise the string value.
 // Allows storing optional fields as NULL in SQLite.
-func nullableString(s string) interface{} {
+func nullableString(s string) any {
 	if s == "" {
 		return nil
 	}
