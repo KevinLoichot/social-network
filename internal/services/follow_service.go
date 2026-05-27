@@ -40,3 +40,15 @@ func (s *followService) Follow(followerID, followingID int64) error {
 		Status:      status,
 	})
 }
+
+// Unfollow removes a follow relationship (followerID must own the follow row).
+func (s *followService) Unfollow(followerID, followID int64) error {
+	follow, err := s.repo.GetByID(followID)
+	if err != nil || follow == nil {
+		return err
+	}
+	if follow.FollowerID != followerID {
+		return nil // not owner
+	}
+	return s.repo.Delete(followID)
+}
