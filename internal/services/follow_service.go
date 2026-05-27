@@ -11,3 +11,32 @@ type followService struct {
 func NewFollowService(repo domain.FollowRepository, userRepo domain.UserRepository) *followService {
 	return &followService{repo: repo, userRepo: userRepo}
 }
+
+// Follow creates a follow relationship.
+// If target profile is public → status accepted directly.
+// If target profile is private → status pending (follow request).
+func (s *followService) Follow(followerID, followingID int64) error {
+	existing, err := s.repo.GetByIDs(followerID, followingID)
+	if err != nil {
+		return err
+	}
+	if existing != nil {
+		return nil // already following or pending
+	}
+
+	target, err := s.userRepo.GetByID(followingID)
+	if err != nil || target == nil {
+		return err
+	}
+
+	status := "accepted"
+	if !target.IsPublic {
+		status = "pending"
+	}
+
+	return s.repo.Create(&domain.Follow{
+		FollowerID:  followerID,
+		FollowingID: followingID,
+		Status:      status,
+	})
+}
