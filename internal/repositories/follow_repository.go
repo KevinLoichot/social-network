@@ -66,3 +66,9 @@ func (r *followRepository) UpdateStatus(id int64, status string) error {
 	_, err := r.db.Exec(`UPDATE follows SET status = ? WHERE id = ?`, status, id)
 	return err
 }
+
+// Delete removes a follow row by its primary key.
+func (r *followRepository) Delete(id int64) error {
+	_, err := r.db.Exec(`DELETE FROM follows WHERE id = ?`, id)
+	return err
+}
