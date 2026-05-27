@@ -53,6 +53,11 @@ func (s *userService) GetByID(id int64) (*domain.User, error) {
 	return s.repo.GetByID(id)
 }
 
+// UpdatePrivacy sets the is_public flag for the given user.
+func (s *userService) UpdatePrivacy(userID int64, isPublic bool) error {
+	return s.repo.UpdatePrivacy(userID, isPublic)
+}
+
 // List sends the users list
 func (s *userService) List() ([]domain.User, error) {
 	return s.repo.GetAll()

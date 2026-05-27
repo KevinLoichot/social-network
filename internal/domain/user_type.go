@@ -32,5 +32,6 @@ type UserRepository interface {
 type UserService interface {
 	Register(username, email, password, firstName, lastName, dateOfBirth, avatar, nickname, aboutMe string) error
 	GetByID(id int64) (*User, error)
+	UpdatePrivacy(userID int64, isPublic bool) error
 	List() ([]User, error)
 }
