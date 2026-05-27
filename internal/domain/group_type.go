@@ -19,3 +19,15 @@ type GroupMember struct {
 	InvitedBy int64     `json:"invitedBy"`
 	CreatedAt time.Time `json:"createdAt"`
 }
+
+// GroupRepository defines the data access interface for groups.
+type GroupRepository interface {
+	Create(group *Group) error
+	GetByID(id int64) (*Group, error)
+	GetAll() ([]Group, error)
+	GetMembers(groupID int64) ([]GroupMember, error)
+	AddMember(groupID, userID, invitedBy int64, status string) error
+	UpdateMemberStatus(groupID, userID int64, status string) error
+	RemoveMember(groupID, userID int64) error
+	IsMember(groupID, userID int64) (bool, error)
+}
