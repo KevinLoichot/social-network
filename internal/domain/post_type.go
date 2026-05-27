@@ -22,7 +22,7 @@ type PostRepository interface {
 	GetByID(id int64) (*Post, error)
 	GetByUserID(userID int64) ([]Post, error)
 	GetLikedByUser(userID int64) ([]Post, error)
-	Insert(title, content, privacy, imagePath string, userID int64) error
+	Insert(title, content, privacy, imagePath string, userID int64) (int64, error)
 	AddAllowedUser(postID, userID int64) error
 }
 
