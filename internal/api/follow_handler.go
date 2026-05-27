@@ -171,3 +171,30 @@ func (h *FollowHandler) HandleGetFollowers(w http.ResponseWriter, r *http.Reques
 
 	writeJSON(w, followers)
 }
+
+// HandleGetFollowing handles GET /api/users/following?id=:userId — list users followed.
+func (h *FollowHandler) HandleGetFollowing(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	idStr := r.URL.Query().Get("id")
+	if idStr == "" {
+		http.Error(w, "missing id", http.StatusBadRequest)
+		return
+	}
+	userID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.Error(w, "invalid id", http.StatusBadRequest)
+		return
+	}
+
+	following, err := h.followService.GetFollowing(userID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, following)
+}
