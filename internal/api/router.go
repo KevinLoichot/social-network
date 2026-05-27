@@ -16,6 +16,7 @@ func Router(
 	commentService domain.CommentService,
 	reactionService domain.ReactionService,
 	messageService domain.MessageService,
+	followService domain.FollowService,
 ) http.Handler {
 
 	mux := http.NewServeMux()
@@ -23,6 +24,7 @@ func Router(
 	// Handlers
 	authHandler := NewAuthHandler(userService, authService)
 	userHandler := NewUserHandler(userService)
+	followHandler := NewFollowHandler(followService)
 	postHandler := NewPostHandler(postService)
 	commentHandler := NewCommentHandler(commentService)
 	reactionHandler := NewReactionHandler(reactionService)
@@ -48,6 +50,21 @@ func Router(
 	// Users routes
 	mux.HandleFunc("/api/users/privacy", authMiddleware.RequireAuth(userHandler.PatchPrivacy))
 	mux.HandleFunc("/api/users/profile", authMiddleware.InjectUser(userHandler.GetProfile))
+	mux.HandleFunc("/api/users/followers", authMiddleware.InjectUser(followHandler.HandleGetFollowers))
+	mux.HandleFunc("/api/users/following", authMiddleware.InjectUser(followHandler.HandleGetFollowing))
+	// Follow routes
+	mux.HandleFunc("/api/follow", authMiddleware.RequireAuth(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodPost:
+			followHandler.HandleFollow(w, r)
+		case http.MethodDelete:
+			followHandler.HandleUnfollow(w, r)
+		default:
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		}
+	}))
+	mux.HandleFunc("/api/follow/accept", authMiddleware.RequireAuth(followHandler.HandleAcceptFollow))
+	mux.HandleFunc("/api/follow/decline", authMiddleware.RequireAuth(followHandler.HandleDeclineFollow))
 	mux.HandleFunc("/api/users", authMiddleware.RequireAuth(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
