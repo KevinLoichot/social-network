@@ -2,10 +2,12 @@ package api
 
 import (
 	"encoding/json"
-	"social-network/internal/domain"
-	"social-network/internal/middleware"
+	"fmt"
 	"net/http"
 	"strconv"
+
+	"social-network/internal/domain"
+	"social-network/internal/middleware"
 )
 
 type PostHandler struct {
@@ -100,8 +102,13 @@ func (h *PostHandler) handleGet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Default → return all posts
-	posts, err := h.postService.GetAll()
+	// Default → return all posts visible to the requester
+	user, _ := middleware.GetUserFromContext(r.Context())
+	var requesterID int64
+	if user != nil {
+		requesterID = user.ID
+	}
+	posts, err := h.postService.GetAll(requesterID)
 	if err != nil {
 		http.Error(w, "error fetching posts", http.StatusInternalServerError)
 		return
@@ -110,7 +117,7 @@ func (h *PostHandler) handleGet(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, posts)
 }
 
-// handleCreate handles POST /api/posts — creates a new post for the authenticated user.
+// handleCreate handles POST /api/posts — creates a new post (multipart/form-data).
 func (h *PostHandler) handleCreate(w http.ResponseWriter, r *http.Request) {
 
 	user, ok := middleware.GetUserFromContext(r.Context())
@@ -119,22 +126,33 @@ func (h *PostHandler) handleCreate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var req struct {
-		Title   string `json:"title"`
-		Content string `json:"content"`
-	}
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, "invalid body", http.StatusBadRequest)
+	if err := r.ParseMultipartForm(10 << 20); err != nil {
+		http.Error(w, "invalid form data", http.StatusBadRequest)
 		return
 	}
 
-	err := h.postService.Create(
-		req.Title,
-		req.Content,
-		user.ID,
-	)
+	title := r.FormValue("title")
+	content := r.FormValue("content")
+	privacy := r.FormValue("privacy")
+	if privacy == "" {
+		privacy = "public"
+	}
+
+	imagePath, err := saveUploadedFile(r, "image", "./web/img/posts", imageExts)
 	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	var allowedUserIDs []int64
+	for _, s := range r.Form["allowedUserIds[]"] {
+		var id int64
+		if _, err := fmt.Sscanf(s, "%d", &id); err == nil {
+			allowedUserIDs = append(allowedUserIDs, id)
+		}
+	}
+
+	if err := h.postService.Create(title, content, privacy, imagePath, user.ID, allowedUserIDs); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}

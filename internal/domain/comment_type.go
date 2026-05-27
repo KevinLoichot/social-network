@@ -10,6 +10,7 @@ type Comment struct {
 	UserName  string    `json:"userName"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
+	ImagePath string    `json:"imagePath"` // optional image
 	Likes     int       `json:"likes"`
 	Dislikes  int       `json:"dislikes"`
 }
@@ -17,11 +18,11 @@ type Comment struct {
 // CommentRepository defines the data access interface for comments.
 type CommentRepository interface {
 	GetByPostID(postID int64) ([]Comment, error)
-	Insert(postID int64, content string, userID int64) error
+	Insert(postID int64, content, imagePath string, userID int64) error
 }
 
 // CommentService defines the business logic interface for comments.
 type CommentService interface {
 	GetByPostID(postID int64) ([]Comment, error)
-	Create(postID int64, content string, userID int64) error
+	Create(postID int64, content, imagePath string, userID int64) error
 }
