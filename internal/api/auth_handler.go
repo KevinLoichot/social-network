@@ -22,35 +22,39 @@ func NewAuthHandler(us domain.UserService, as domain.AuthService) *AuthHandler {
 }
 
 // Register handles POST /api/register — creates a new user account.
+// Expects multipart/form-data with optional avatar file field.
 func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
-	var req struct {
-		Username    string `json:"username"`
-		Email       string `json:"email"`
-		Password    string `json:"password"`
-		FirstName   string `json:"firstName"`
-		LastName    string `json:"lastName"`
-		DateOfBirth string `json:"dateOfBirth"`
-		Nickname    string `json:"nickname"`
-		AboutMe     string `json:"aboutMe"`
-	}
-
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		http.Error(w, "invalid json", http.StatusBadRequest)
+	if err := r.ParseMultipartForm(10 << 20); err != nil {
+		http.Error(w, "invalid form data", http.StatusBadRequest)
 		return
 	}
 
-	if req.Email == "" || req.Password == "" || req.FirstName == "" || req.LastName == "" || req.DateOfBirth == "" {
+	username := r.FormValue("username")
+	email := r.FormValue("email")
+	password := r.FormValue("password")
+	firstName := r.FormValue("firstName")
+	lastName := r.FormValue("lastName")
+	dateOfBirth := r.FormValue("dateOfBirth")
+	nickname := r.FormValue("nickname")
+	aboutMe := r.FormValue("aboutMe")
+
+	if email == "" || password == "" || firstName == "" || lastName == "" || dateOfBirth == "" {
 		http.Error(w, "missing required fields", http.StatusBadRequest)
 		return
 	}
 
-	err := h.userService.Register(req.Username, req.Email, req.Password, req.FirstName, req.LastName, req.DateOfBirth, "", req.Nickname, req.AboutMe)
+	avatarPath, err := saveUploadedFile(r, "avatar", "./web/img/avatars", imageExts)
 	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	if err := h.userService.Register(username, email, password, firstName, lastName, dateOfBirth, avatarPath, nickname, aboutMe); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
