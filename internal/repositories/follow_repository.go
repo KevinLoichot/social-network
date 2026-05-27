@@ -52,3 +52,11 @@ func (r *followRepository) GetByIDs(followerID, followingID int64) (*domain.Foll
 	)
 	return scanFollow(row)
 }
+
+// GetByID retrieves a follow by its primary key. Returns nil, nil if not found.
+func (r *followRepository) GetByID(id int64) (*domain.Follow, error) {
+	row := r.db.QueryRow(
+		`SELECT id, follower_id, following_id, status, created_at FROM follows WHERE id = ?`, id,
+	)
+	return scanFollow(row)
+}
