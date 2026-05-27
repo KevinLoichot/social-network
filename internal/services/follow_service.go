@@ -64,3 +64,15 @@ func (s *followService) AcceptFollow(followID, targetUserID int64) error {
 	}
 	return s.repo.UpdateStatus(followID, "accepted")
 }
+
+// DeclineFollow deletes a pending follow request (only the target user can decline).
+func (s *followService) DeclineFollow(followID, targetUserID int64) error {
+	follow, err := s.repo.GetByID(followID)
+	if err != nil || follow == nil {
+		return err
+	}
+	if follow.FollowingID != targetUserID {
+		return nil // not the target
+	}
+	return s.repo.Delete(followID)
+}
