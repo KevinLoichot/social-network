@@ -29,13 +29,14 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req struct {
-		Username  string `json:"username"`
-		Email     string `json:"email"`
-		Password  string `json:"password"`
-		FirstName string `json:"firstName"`
-		LastName  string `json:"lastName"`
-		Age       int    `json:"age"`
-		Gender    string `json:"gender"`
+		Username    string `json:"username"`
+		Email       string `json:"email"`
+		Password    string `json:"password"`
+		FirstName   string `json:"firstName"`
+		LastName    string `json:"lastName"`
+		DateOfBirth string `json:"dateOfBirth"`
+		Nickname    string `json:"nickname"`
+		AboutMe     string `json:"aboutMe"`
 	}
 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -43,7 +44,12 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err := h.userService.Register(req.Username, req.Email, req.Password, req.FirstName, req.LastName, req.Gender, req.Age)
+	if req.Email == "" || req.Password == "" || req.FirstName == "" || req.LastName == "" || req.DateOfBirth == "" {
+		http.Error(w, "missing required fields", http.StatusBadRequest)
+		return
+	}
+
+	err := h.userService.Register(req.Username, req.Email, req.Password, req.FirstName, req.LastName, req.DateOfBirth, "", req.Nickname, req.AboutMe)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
