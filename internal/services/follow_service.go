@@ -8,7 +8,7 @@ type followService struct {
 }
 
 // NewFollowService creates a followService backed by the given repositories.
-func NewFollowService(repo domain.FollowRepository, userRepo domain.UserRepository) *followService {
+func NewFollowService(repo domain.FollowRepository, userRepo domain.UserRepository) domain.FollowService {
 	return &followService{repo: repo, userRepo: userRepo}
 }
 
