@@ -3,6 +3,7 @@ package api
 import (
 	"encoding/json"
 	"net/http"
+	"strconv"
 
 	"social-network/internal/domain"
 	"social-network/internal/middleware"
@@ -47,4 +48,47 @@ func (h *GroupHandler) HandleCreateGroup(w http.ResponseWriter, r *http.Request)
 
 	w.WriteHeader(http.StatusCreated)
 	writeJSON(w, map[string]string{"message": "group created"})
+}
+
+// HandleGetGroups handles GET /api/groups — list all groups.
+func (h *GroupHandler) HandleGetGroups(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	groups, err := h.groupService.GetGroups()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, groups)
+}
+
+// HandleGetGroup handles GET /api/groups?id=:id — get group detail.
+func (h *GroupHandler) HandleGetGroup(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	idStr := r.URL.Query().Get("id")
+	if idStr == "" {
+		http.Error(w, "missing id", http.StatusBadRequest)
+		return
+	}
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.Error(w, "invalid id", http.StatusBadRequest)
+		return
+	}
+
+	group, err := h.groupService.GetGroup(id)
+	if err != nil || group == nil {
+		http.Error(w, "group not found", http.StatusNotFound)
+		return
+	}
+
+	writeJSON(w, group)
 }
