@@ -148,18 +148,18 @@ Legend: `[x]` done · `[ ]` to do · `[~]` partial / needs adaptation
   - UNIQUE(group_id, user_id)
 
 **Domain**
-- [ ] `Group` struct, `GroupMember` struct
-- [ ] `GroupRepository`: `Create`, `GetByID`, `GetAll`, `GetMembers`, `AddMember`, `UpdateMemberStatus`, `IsMember`
-- [ ] `GroupService`: `CreateGroup`, `InviteMember`, `RequestJoin`, `AcceptMember`, `DeclineMember`, `GetGroups`, `GetGroup`
+- [x] `Group` struct, `GroupMember` struct
+- [x] `GroupRepository`: `Create`, `GetByID`, `GetAll`, `GetMembers`, `AddMember`, `UpdateMemberStatus`, `RemoveMember`, `IsMember`
+- [x] `GroupService`: `CreateGroup`, `InviteMember`, `RequestJoin`, `AcceptMember`, `DeclineMember`, `GetGroups`, `GetGroup`, `IsMember`
 
 **Routes — groups**
-- [ ] `POST /api/groups` — create group (creator auto-joined as accepted)
-- [ ] `GET /api/groups` — list all groups (with membership status for current user)
-- [ ] `GET /api/groups/:id` — group detail (members, posts) — members only for posts
-- [ ] `POST /api/groups/:id/invite` — invite a follower (any accepted member can invite)
-- [ ] `POST /api/groups/:id/join` — request to join (creator accepts/declines)
-- [ ] `POST /api/groups/:id/members/:userId/accept` — accept join request or invitation (creator for join requests; invited user for invitations)
-- [ ] `POST /api/groups/:id/members/:userId/decline` — decline
+- [x] `POST /api/groups` — create group (creator auto-joined as accepted)
+- [x] `GET /api/groups` — list all groups
+- [x] `GET /api/groups?id=:id` — group detail
+- [x] `POST /api/groups/invite` — invite a member
+- [x] `POST /api/groups/join` — request to join
+- [x] `POST /api/groups/members/accept` — accept join request or invitation
+- [x] `POST /api/groups/members/decline` — decline
 
 **Routes — group posts & comments**
 - [ ] `POST /api/groups/:id/posts` — create post in group (members only)
