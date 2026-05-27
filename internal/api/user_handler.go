@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"net/http"
 	"strconv"
 
@@ -90,4 +91,33 @@ func (h *UserHandler) GetProfile(w http.ResponseWriter, r *http.Request) {
 		AboutMe:     target.AboutMe,
 		IsPublic:    target.IsPublic,
 	})
+}
+
+// PatchPrivacy handles PATCH /api/users/privacy — toggles is_public for the authenticated user.
+func (h *UserHandler) PatchPrivacy(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPatch {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	requester, ok := middleware.GetUserFromContext(r.Context())
+	if !ok {
+		http.Error(w, "unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	var req struct {
+		IsPublic bool `json:"isPublic"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json", http.StatusBadRequest)
+		return
+	}
+
+	if err := h.userService.UpdatePrivacy(requester.ID, req.IsPublic); err != nil {
+		http.Error(w, "could not update privacy", http.StatusInternalServerError)
+		return
+	}
+
+	writeJSON(w, map[string]bool{"isPublic": req.IsPublic})
 }
