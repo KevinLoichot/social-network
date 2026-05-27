@@ -10,6 +10,7 @@ type Comment struct {
 	UserName  string    `json:"userName"`
 	CreatedAt time.Time `json:"createdAt"`
 	UpdatedAt time.Time `json:"updatedAt"`
+	ImagePath string    `json:"imagePath"` // optional image
 	Likes     int       `json:"likes"`
 	Dislikes  int       `json:"dislikes"`
 }
