@@ -1,0 +1,850 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: Arial, sans-serif;
+}
+
+/**********************************************************************/
+/*MARK: TOP BAR
+/**********************************************************************/
+
+.top-bar {
+	background: linear-gradient(135deg, #74ebd5, #acb6e5);
+	height: 150px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 20px;
+	box-sizing: border-box;
+}
+
+.left-images img {
+	height: 150px;
+	width: 150px;
+	left: 10%;
+}
+
+.middle-buttons form,
+.right-buttons {
+	display: flex;
+	gap: 10px;
+}
+
+.top-bar form {
+	margin: 0;
+}
+
+/**********************************************************************/
+/*MARK: BTN
+/**********************************************************************/
+
+.btn {
+  background-color: white;
+  color: #007BFF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  display: inline-block;
+  text-align: center;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+  color: white;
+}
+
+/**********************************************************************/
+/*MARK: POPUP
+/**********************************************************************/
+
+.popup {
+  display: none;
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.popup-content input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+.popup-content button {
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.popup-content button:hover {
+  background-color: #0056b3;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#login-popup:checked ~ .popup,
+#register-popup:checked ~ .popup {
+  display: flex;
+}
+
+/**********************************************************************/
+/*MARK: FILTERS
+/**********************************************************************/
+
+select#filters {
+  background-color: white;
+  color: #007BFF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-align: center;
+  box-shadow: 0 0 0 1px #007BFF inset;
+  transition: all 0.2s ease;
+}
+
+select#filters:hover {
+  background-color: #0056b3;
+  color: white;
+}
+
+select#filters:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #0056b3 inset;
+}
+
+select#filters {
+  background-image: linear-gradient(45deg, transparent 50%, #007BFF 50%),
+                    linear-gradient(135deg, #007BFF 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+}
+
+select#filters:hover {
+  background-image: linear-gradient(45deg, transparent 50%, white 50%),
+                    linear-gradient(135deg, white 50%, transparent 50%);
+}
+
+/**********************************************************************/
+/*MARK: CATEGORIES
+/**********************************************************************/
+
+select#categories {
+  background-color: white;
+  color: #007BFF;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-align: center;
+  box-shadow: 0 0 0 1px #007BFF inset;
+  transition: all 0.2s ease;
+}
+
+select#categories:hover {
+  background-color: #0056b3;
+  color: white;
+}
+
+select#categories:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #0056b3 inset;
+}
+
+select#categories {
+  background-image: linear-gradient(45deg, transparent 50%, #007BFF 50%),
+                    linear-gradient(135deg, #007BFF 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+}
+
+select#categories:hover {
+  background-image: linear-gradient(45deg, transparent 50%, white 50%),
+                    linear-gradient(135deg, white 50%, transparent 50%);
+}
+
+/**********************************************************************/
+/*MARK: NEW SUBJECT
+/**********************************************************************/
+
+/* Container bouton "New Subject" */
+.mainpart {
+  display: flex;
+  justify-content: flex-start;
+  padding: 20px 0;
+}
+
+.mainpart .btn {
+  margin-left: 30px;
+}
+
+
+/* Boutons */
+.btn {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.categories h3 {
+  margin: 0 0 5px 0;
+  font-weight: bold;
+  color: #222;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-name {
+  display: inline-block;
+  background-color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #333;
+  font-weight: 500;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+
+/**********************************************************************/
+/*MARK: FORMULAIRE DE CREATION DU SUJET
+/**********************************************************************/
+
+.form-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  width: 100%;
+}
+
+/**********************************************************************/
+/*MARK: LISTE DES SUJETS
+/**********************************************************************/
+
+h2 {
+  text-align: center;
+  margin: 40px 0 20px;
+  color: #333;
+}
+
+/* ====== En-tête ====== */
+.topics-header,
+.topic-banner a {
+  display: grid;
+  grid-template-columns: 1fr 2fr 3fr; /* mêmes proportions partout */
+  column-gap: 15px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.topics-header {
+  background-color: rgba(0,0,0,0.15);
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  color: #222;
+}
+
+/* ====== Bannière de sujet ====== */
+.topic-banner {
+  background-color: rgba(255,255,255,0.9);
+  padding: 15px 20px;
+  margin: 10px auto;
+  max-width: 900px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.topic-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.topic-banner a {
+  text-decoration: none;
+  color: #333;
+}
+
+/* ====== Contenu ====== */
+.topic-banner span:last-child {
+  color: #555;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ====== Catégories ====== */
+.topic-categories {
+  display: flex;
+  flex-direction: column; /* les catégories les unes sous les autres */
+  gap: 4px;
+}
+
+.category-item {
+  display: inline-block;
+  background-color: rgba(0,0,0,0.05);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* ====== Message "aucun sujet" ====== */
+.no-topics {
+  text-align: center;
+  margin: 40px auto;
+  font-style: italic;
+  color: #666;
+}
+
+
+/*#region*MARK: former topic.css
+*/
+/* Global */
+body {
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+/**********************************************************************/
+/*MARK: TITRE
+/**********************************************************************/
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+/**********************************************************************/
+/*MARK: CONTENU
+/**********************************************************************/
+p {
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  background-color: rgba(255,255,255,0.9);
+  padding: 15px 20px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
+.post p {
+  display: flex;
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  background-color: rgba(255,255,255,0.9);
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  line-height: 1.6;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: #eef0ee;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  border: none;
+}
+
+.btn:hover {
+  background-color: #c6c9c6;
+}
+
+/**********************************************************************/
+/*MARK: MESSAGE
+/**********************************************************************/
+h3 {
+  max-width: 800px;
+  margin: 30px auto 10px auto;
+  font-size: 1.5em;
+}
+
+.message {
+  max-width: 800px;
+  background-color: rgba(255,255,255,0.95);
+  padding: 15px 20px;
+  margin: 10px auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  flex-direction: column;
+}
+
+.message-top {
+   max-width: 800px;
+  background-color: rgba(255,255,255,0.95);
+  padding: 15px 20px;
+  margin: 10px auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.ld {
+    align-self: flex-end; /* force l'alignement à gauche */
+}
+/**********************************************************************/
+/*MARK: CATEGORIES DU MESSAGE
+/**********************************************************************/
+
+.categories {
+  display: flex;     
+  flex-wrap: wrap; 
+  gap: 5px;      
+  justify-content: flex-start; 
+  align-items: flex-start; 
+  padding: 0; 
+  margin: 0;             
+}
+
+.categories div {
+  background-color: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #333;
+  margin: 0;               
+}
+
+/**********************************************************************/
+/*MARK: FORMULAIRE
+/**********************************************************************/
+form {
+  max-width: 800px;
+  margin: 20px auto;
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  min-height: 100px;
+}
+
+form button {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: #0056b3;
+}
+
+/**********************************************************************/
+/*MARK: BOUTON RETOUR
+/**********************************************************************/
+a {
+  display: block;
+  text-align: center;
+  margin: 30px auto;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #0056b3;
+}
+/*#endregion*/
+
+/*#region*MARK: former register.css
+*/
+
+/**********************************************************************/
+/*MARK: HOME
+/**********************************************************************/
+
+
+#home {
+  position: absolute;   
+  top: 40px;            
+  left: 40px;           
+  display: flex;
+  align-items: center;
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  text-align: center;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+#home:hover {
+  background-color: #45accc;
+  color: white;
+}
+
+/**********************************************************************/
+/*MARK: REGISTER
+/**********************************************************************/
+
+.register.form {
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 350px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Titre */
+.register h1 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Champs du formulaire*/
+.register form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.register form input:focus {
+  border-color: #74ebd5;
+  box-shadow: 0 0 5px rgba(116, 235, 213, 0.5);
+  outline: none;
+}
+
+/* ====== Bouton ====== */
+.register form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.register form button:hover {
+  background: linear-gradient(135deg, #5dd1c0, #94a6e5);
+  transform: translateY(-2px);
+}
+
+/**********************************************************************/
+/*MARK: ANIMATION
+/**********************************************************************/
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*#endregion*/
+
+/**********************************************************************/
+/*MARK: SIDEBAR
+/**********************************************************************/
+
+#sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  z-index: 100;
+  padding: 16px 0;
+}
+
+.sidebar-title {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #555;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 8px;
+}
+
+.sidebar-users {
+  list-style: none;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+
+.sidebar-user:hover {
+  background: #f0f0f0;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  flex-shrink: 0;
+}
+
+.offline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+}
+
+.sidebar-user.offline {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.notif-badge {
+  margin-left: auto;
+  background: #e74c3c;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+#app {
+  margin-right: 210px;
+}
+
+/**********************************************************************/
+/*MARK: CHAT PANEL
+/**********************************************************************/
+
+.chat-panel {
+  position: fixed;
+  bottom: 0;
+  width: 320px;
+  height: 400px;
+  background: white;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  border-radius: 10px 10px 0 0;
+  font-weight: bold;
+}
+
+.chat-header button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #333;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat-message {
+  font-size: 0.85rem;
+  background: #f5f5f5;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.chat-message b {
+  color: #007bff;
+  margin-right: 4px;
+}
+
+.chat-message small {
+  color: #999;
+  font-size: 0.75rem;
+  margin-left: 6px;
+}
+
+.chat-input-area {
+  display: flex;
+  border-top: 1px solid #eee;
+  padding: 8px;
+  gap: 6px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.chat-input-area button {
+  padding: 6px 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.chat-input-area button:hover {
+  background: #0056b3;
+}

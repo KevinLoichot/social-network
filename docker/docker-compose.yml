@@ -1,0 +1,39 @@
+# Start both containers:
+# docker compose -f docker/docker-compose.yml up --build
+#
+# Stop:
+# docker compose -f docker/docker-compose.yml down
+
+networks:
+  web:
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: social-network-backend
+    restart: unless-stopped
+    init: true # Handles signals correctly (useful for PID 1 in containers)
+    volumes:
+      - ${SOCIAL_NETWORK_DB_PATH_HOST}:${SOCIAL_NETWORK_DB_PATH_CONTAINER}
+    ports:
+      - ${SERVER_PORT}:${SERVER_PORT}
+    networks:
+      - web
+    environment:
+      - SERVER_PORT=${SERVER_PORT}
+      - SOCIAL_NETWORK_DB_PATH=${SOCIAL_NETWORK_DB_PATH}
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: social-network-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    networks:
+      - web
+    depends_on:
+      - backend
