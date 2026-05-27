@@ -60,3 +60,9 @@ func (r *followRepository) GetByID(id int64) (*domain.Follow, error) {
 	)
 	return scanFollow(row)
 }
+
+// UpdateStatus changes the status of a follow row (e.g. pending → accepted).
+func (r *followRepository) UpdateStatus(id int64, status string) error {
+	_, err := r.db.Exec(`UPDATE follows SET status = ? WHERE id = ?`, status, id)
+	return err
+}
