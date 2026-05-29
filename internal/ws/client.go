@@ -56,6 +56,14 @@ func (c *Client) readPump() {
 		}
 
 		if wsMsg.Type == "message" {
+			// Follow-gate: at least one party must follow the other (accepted).
+			aFollowsB, _ := c.followService.IsFollowing(c.userID, wsMsg.ReceiverID)
+			bFollowsA, _ := c.followService.IsFollowing(wsMsg.ReceiverID, c.userID)
+			if !aFollowsB && !bFollowsA {
+				log.Printf("readPump: message blocked (no follow relationship) sender=%d receiver=%d", c.userID, wsMsg.ReceiverID)
+				continue
+			}
+
 			saved, err := c.messageService.Send(c.userID, wsMsg.ReceiverID, wsMsg.Content)
 			if err != nil {
 				log.Println("readPump: send error:", err)
