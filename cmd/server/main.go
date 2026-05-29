@@ -45,9 +45,9 @@ func main() {
 	postService := services.NewPostService(postRepository, reactionService)
 	commentService := services.NewCommentService(commentRepository, reactionService)
 	messageService := services.NewMessageService(messageRepository)
-	followService := services.NewFollowService(followRepository, userRepository)
-	groupService := services.NewGroupService(groupRepository)
 	notifService := services.NewNotificationService(notifRepository)
+	followService := services.NewFollowService(followRepository, userRepository, notifService)
+	groupService := services.NewGroupService(groupRepository)
 	eventService := services.NewEventService(eventRepository, groupRepository, notifService)
 
 	/*

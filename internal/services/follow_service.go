@@ -3,13 +3,14 @@ package services
 import "social-network/internal/domain"
 
 type followService struct {
-	repo     domain.FollowRepository
-	userRepo domain.UserRepository
+	repo         domain.FollowRepository
+	userRepo     domain.UserRepository
+	notifService domain.NotificationService
 }
 
 // NewFollowService creates a followService backed by the given repositories.
-func NewFollowService(repo domain.FollowRepository, userRepo domain.UserRepository) domain.FollowService {
-	return &followService{repo: repo, userRepo: userRepo}
+func NewFollowService(repo domain.FollowRepository, userRepo domain.UserRepository, notifService domain.NotificationService) domain.FollowService {
+	return &followService{repo: repo, userRepo: userRepo, notifService: notifService}
 }
 
 // Follow creates a follow relationship.
@@ -34,11 +35,19 @@ func (s *followService) Follow(followerID, followingID int64) error {
 		status = "pending"
 	}
 
-	return s.repo.Create(&domain.Follow{
+	if err := s.repo.Create(&domain.Follow{
 		FollowerID:  followerID,
 		FollowingID: followingID,
 		Status:      status,
-	})
+	}); err != nil {
+		return err
+	}
+
+	// Notify the target user only if it's a follow request (private profile)
+	if status == "pending" {
+		_ = s.notifService.Notify(followingID, "follow_request", followerID)
+	}
+	return nil
 }
 
 // Unfollow removes a follow relationship (followerID must own the follow row).
