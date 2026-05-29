@@ -40,6 +40,9 @@ On exit, it unregisters the client from the hub and closes the connection.
 */
 func (c *Client) readPump() {
 	defer func() {
+		if r := recover(); r != nil {
+			log.Println("readPump: recovered from panic:", r)
+		}
 		c.hub.unregister <- c
 		c.conn.Close()
 	}()
@@ -115,6 +118,9 @@ It returns on write error, closing the connection via defer.
 */
 func (c *Client) writePump() {
 	defer func() {
+		if r := recover(); r != nil {
+			log.Println("writePump: recovered from panic:", r)
+		}
 		c.conn.Close()
 	}()
 
