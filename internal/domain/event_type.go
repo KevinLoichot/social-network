@@ -19,3 +19,18 @@ type EventResponse struct {
 	UserID  int64  `json:"userId"`
 	Option  string `json:"option"` // "going" or "not_going"
 }
+
+// EventRepository defines the data access interface for events.
+type EventRepository interface {
+	Create(event *Event) error
+	GetByGroupID(groupID int64) ([]Event, error)
+	GetByID(id int64) (*Event, error)
+	Respond(eventID, userID int64, option string) error
+}
+
+// EventService defines the business logic interface for events.
+type EventService interface {
+	CreateEvent(groupID, creatorID int64, title, description, eventDate string) error
+	GetGroupEvents(groupID int64) ([]Event, error)
+	Respond(eventID, userID int64, option string) error
+}
