@@ -11,3 +11,17 @@ type Notification struct {
 	Read      bool      `json:"read"`
 	CreatedAt time.Time `json:"createdAt"`
 }
+
+// NotificationRepository defines the data access interface for notifications.
+type NotificationRepository interface {
+	Create(n *Notification) error
+	GetUnread(userID int64) ([]Notification, error)
+	MarkRead(id int64) error
+}
+
+// NotificationService defines the business logic interface for notifications.
+type NotificationService interface {
+	Notify(userID int64, notifType string, refID int64) error
+	GetUnread(userID int64) ([]Notification, error)
+	MarkRead(id int64) error
+}
