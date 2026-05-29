@@ -36,6 +36,7 @@ func Router(
 	commentHandler := NewCommentHandler(commentService)
 	reactionHandler := NewReactionHandler(reactionService)
 	messageHandler := NewMessageHandler(messageService)
+	groupMessageHandler := NewGroupMessageHandler(groupMessageService, groupService)
 	// Middleware
 	authMiddleware := middleware.NewAuthMiddleware(authService)
 
@@ -106,6 +107,7 @@ func Router(
 	mux.HandleFunc("/api/groups/join", authMiddleware.RequireAuth(groupHandler.HandleRequestJoin))
 	mux.HandleFunc("/api/groups/members/accept", authMiddleware.RequireAuth(groupHandler.HandleAcceptMember))
 	mux.HandleFunc("/api/groups/members/decline", authMiddleware.RequireAuth(groupHandler.HandleDeclineMember))
+	mux.HandleFunc("/api/groups/messages", authMiddleware.RequireAuth(groupMessageHandler.HandleGetGroupMessages))
 
 	// Event routes
 	mux.HandleFunc("/api/events", authMiddleware.RequireAuth(func(w http.ResponseWriter, r *http.Request) {
