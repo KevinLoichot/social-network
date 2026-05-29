@@ -38,6 +38,7 @@ func main() {
 	eventRepository := repositories.NewEventRepository(db)
 	notifRepository := repositories.NewNotificationRepository(db)
 	messageRepository := repositories.NewMessageRepository(db)
+	groupMessageRepository := repositories.NewGroupMessageRepository(db)
 
 	userService := services.NewUserService(userRepository)
 	authService := services.NewAuthService(userRepository, sessionRepository)
