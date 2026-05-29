@@ -66,7 +66,8 @@ func main() {
 		followService,
 		groupService,
 		eventService,
-		notifService)
+		notifService,
+		groupMessageService)
 
 	// 5. Start the server
 	addr := ":" + os.Getenv("SERVER_PORT")
