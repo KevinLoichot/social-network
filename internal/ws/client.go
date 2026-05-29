@@ -57,7 +57,8 @@ func (c *Client) readPump() {
 			continue
 		}
 
-		if wsMsg.Type == "message" {
+		switch wsMsg.Type {
+		case "message":
 			// Follow-gate: at least one party must follow the other (accepted).
 			aFollowsB, _ := c.followService.IsFollowing(c.userID, wsMsg.ReceiverID)
 			bFollowsA, _ := c.followService.IsFollowing(wsMsg.ReceiverID, c.userID)
@@ -80,6 +81,30 @@ func (c *Client) readPump() {
 
 			c.hub.SendTo(wsMsg.ReceiverID, payload)
 			c.send <- payload
+
+		case "group_message":
+			saved, err := c.groupMessageService.Send(wsMsg.GroupID, c.userID, wsMsg.Content)
+			if err != nil {
+				log.Println("readPump: group_message send error:", err)
+				continue
+			}
+
+			payload, err := json.Marshal(saved)
+			if err != nil {
+				log.Println("readPump: group_message marshal error:", err)
+				continue
+			}
+
+			members, err := c.groupService.GetMembers(wsMsg.GroupID)
+			if err != nil {
+				log.Println("readPump: group_message GetMembers error:", err)
+				continue
+			}
+			for _, m := range members {
+				if m.Status == "accepted" {
+					c.hub.SendTo(m.UserID, payload)
+				}
+			}
 		}
 	}
 }
