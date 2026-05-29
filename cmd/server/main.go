@@ -35,6 +35,8 @@ func main() {
 	reactionRepository := repositories.NewReactionRepository(db)
 	followRepository := repositories.NewFollowRepository(db)
 	groupRepository := repositories.NewGroupRepository(db)
+	eventRepository := repositories.NewEventRepository(db)
+	notifRepository := repositories.NewNotificationRepository(db)
 	messageRepository := repositories.NewMessageRepository(db)
 
 	userService := services.NewUserService(userRepository)
@@ -43,8 +45,10 @@ func main() {
 	postService := services.NewPostService(postRepository, reactionService)
 	commentService := services.NewCommentService(commentRepository, reactionService)
 	messageService := services.NewMessageService(messageRepository)
-	followService := services.NewFollowService(followRepository, userRepository)
-	groupService := services.NewGroupService(groupRepository)
+	notifService := services.NewNotificationService(notifRepository)
+	followService := services.NewFollowService(followRepository, userRepository, notifService)
+	groupService := services.NewGroupService(groupRepository, notifService)
+	eventService := services.NewEventService(eventRepository, groupRepository, notifService)
 
 	/*
 		4. Register routes
@@ -58,7 +62,9 @@ func main() {
 		reactionService,
 		messageService,
 		followService,
-		groupService)
+		groupService,
+		eventService,
+		notifService)
 
 	// 5. Start the server
 	addr := ":" + os.Getenv("SERVER_PORT")

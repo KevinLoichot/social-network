@@ -6,12 +6,13 @@ import (
 )
 
 type groupService struct {
-	repo domain.GroupRepository
+	repo         domain.GroupRepository
+	notifService domain.NotificationService
 }
 
 // NewGroupService creates a groupService backed by the given group repository.
-func NewGroupService(repo domain.GroupRepository) domain.GroupService {
-	return &groupService{repo: repo}
+func NewGroupService(repo domain.GroupRepository, notifService domain.NotificationService) domain.GroupService {
+	return &groupService{repo: repo, notifService: notifService}
 }
 
 // CreateGroup creates a new group and auto-joins the creator as accepted member.
@@ -49,12 +50,24 @@ func (s *groupService) InviteMember(groupID, inviterID, targetUserID int64) erro
 	if !ok {
 		return errors.New("only group members can invite")
 	}
-	return s.repo.AddMember(groupID, targetUserID, inviterID, "invited")
+	if err := s.repo.AddMember(groupID, targetUserID, inviterID, "invited"); err != nil {
+		return err
+	}
+	_ = s.notifService.Notify(targetUserID, "group_invitation", groupID)
+	return nil
 }
 
 // RequestJoin lets a user request to join a group.
 func (s *groupService) RequestJoin(groupID, userID int64) error {
-	return s.repo.AddMember(groupID, userID, 0, "requested")
+	if err := s.repo.AddMember(groupID, userID, 0, "requested"); err != nil {
+		return err
+	}
+	group, err := s.repo.GetByID(groupID)
+	if err != nil || group == nil {
+		return err
+	}
+	_ = s.notifService.Notify(group.CreatorID, "group_join_request", groupID)
+	return nil
 }
 
 // AcceptMember accepts an invitation or join request.

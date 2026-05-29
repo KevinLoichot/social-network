@@ -18,6 +18,8 @@ func Router(
 	messageService domain.MessageService,
 	followService domain.FollowService,
 	groupService domain.GroupService,
+	eventService domain.EventService,
+	notifService domain.NotificationService,
 ) http.Handler {
 
 	mux := http.NewServeMux()
@@ -27,6 +29,8 @@ func Router(
 	userHandler := NewUserHandler(userService, followService)
 	followHandler := NewFollowHandler(followService)
 	groupHandler := NewGroupHandler(groupService)
+	eventHandler := NewEventHandler(eventService)
+	notifHandler := NewNotificationHandler(notifService)
 	postHandler := NewPostHandler(postService)
 	commentHandler := NewCommentHandler(commentService)
 	reactionHandler := NewReactionHandler(reactionService)
@@ -101,6 +105,22 @@ func Router(
 	mux.HandleFunc("/api/groups/join", authMiddleware.RequireAuth(groupHandler.HandleRequestJoin))
 	mux.HandleFunc("/api/groups/members/accept", authMiddleware.RequireAuth(groupHandler.HandleAcceptMember))
 	mux.HandleFunc("/api/groups/members/decline", authMiddleware.RequireAuth(groupHandler.HandleDeclineMember))
+
+	// Event routes
+	mux.HandleFunc("/api/events", authMiddleware.RequireAuth(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			eventHandler.HandleGetGroupEvents(w, r)
+		case http.MethodPost:
+			eventHandler.HandleCreateEvent(w, r)
+		default:
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		}
+	}))
+	mux.HandleFunc("/api/events/respond", authMiddleware.RequireAuth(eventHandler.HandleRespond))
+	// Notification routes
+	mux.HandleFunc("/api/notifications", authMiddleware.RequireAuth(notifHandler.HandleGetUnread))
+	mux.HandleFunc("/api/notifications/read", authMiddleware.RequireAuth(notifHandler.HandleMarkRead))
 
 	// WebSocket — hub and /ws route
 	hub := ws.NewHub()
