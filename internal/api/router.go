@@ -20,6 +20,7 @@ func Router(
 	groupService domain.GroupService,
 	eventService domain.EventService,
 	notifService domain.NotificationService,
+	groupMessageService domain.GroupMessageService,
 ) http.Handler {
 
 	mux := http.NewServeMux()
@@ -128,7 +129,7 @@ func Router(
 	go hub.Run()
 
 	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
-		ws.ServeWS(hub, authService, messageService, w, r)
+		ws.ServeWS(hub, authService, messageService, followService, groupService, groupMessageService, w, r)
 	})
 
 	// Static files — SPA frontend
