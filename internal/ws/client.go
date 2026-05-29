@@ -29,6 +29,7 @@ type Client struct {
 	username            string
 	messageService      domain.MessageService
 	followService       domain.FollowService
+	groupService        domain.GroupService
 	groupMessageService domain.GroupMessageService
 }
 
