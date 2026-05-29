@@ -59,7 +59,15 @@ func (s *groupService) InviteMember(groupID, inviterID, targetUserID int64) erro
 
 // RequestJoin lets a user request to join a group.
 func (s *groupService) RequestJoin(groupID, userID int64) error {
-	return s.repo.AddMember(groupID, userID, 0, "requested")
+	if err := s.repo.AddMember(groupID, userID, 0, "requested"); err != nil {
+		return err
+	}
+	group, err := s.repo.GetByID(groupID)
+	if err != nil || group == nil {
+		return err
+	}
+	_ = s.notifService.Notify(group.CreatorID, "group_join_request", groupID)
+	return nil
 }
 
 // AcceptMember accepts an invitation or join request.
