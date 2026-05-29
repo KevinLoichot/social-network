@@ -47,7 +47,7 @@ func main() {
 	messageService := services.NewMessageService(messageRepository)
 	notifService := services.NewNotificationService(notifRepository)
 	followService := services.NewFollowService(followRepository, userRepository, notifService)
-	groupService := services.NewGroupService(groupRepository)
+	groupService := services.NewGroupService(groupRepository, notifService)
 	eventService := services.NewEventService(eventRepository, groupRepository, notifService)
 
 	/*
