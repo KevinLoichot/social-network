@@ -12,6 +12,7 @@ import (
 type WSMessage struct {
 	Type       string `json:"type"`
 	ReceiverID int64  `json:"receiverId"`
+	GroupID    int64  `json:"groupId"`
 	Content    string `json:"content"`
 }
 
