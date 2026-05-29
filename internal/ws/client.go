@@ -18,15 +18,17 @@ type WSMessage struct {
 /*
 Client represents a connected WebSocket user.
 It holds the connection, a message queue, a reference to the hub, the user's ID,
-its username, and a message service for persisting and routing private messages.
+its username, and services for persisting and routing messages.
 */
 type Client struct {
-	conn           *websocket.Conn
-	send           chan []byte
-	hub            *Hub
-	userID         int64
-	username       string
-	messageService domain.MessageService
+	conn                *websocket.Conn
+	send                chan []byte
+	hub                 *Hub
+	userID              int64
+	username            string
+	messageService      domain.MessageService
+	followService       domain.FollowService
+	groupMessageService domain.GroupMessageService
 }
 
 /*
