@@ -38,6 +38,7 @@ func main() {
 	eventRepository := repositories.NewEventRepository(db)
 	notifRepository := repositories.NewNotificationRepository(db)
 	messageRepository := repositories.NewMessageRepository(db)
+	groupMessageRepository := repositories.NewGroupMessageRepository(db)
 
 	userService := services.NewUserService(userRepository)
 	authService := services.NewAuthService(userRepository, sessionRepository)
@@ -48,6 +49,7 @@ func main() {
 	notifService := services.NewNotificationService(notifRepository)
 	followService := services.NewFollowService(followRepository, userRepository, notifService)
 	groupService := services.NewGroupService(groupRepository, notifService)
+	groupMessageService := services.NewGroupMessageService(groupMessageRepository, groupRepository)
 	eventService := services.NewEventService(eventRepository, groupRepository, notifService)
 
 	/*
@@ -64,7 +66,8 @@ func main() {
 		followService,
 		groupService,
 		eventService,
-		notifService)
+		notifService,
+		groupMessageService)
 
 	// 5. Start the server
 	addr := ":" + os.Getenv("SERVER_PORT")

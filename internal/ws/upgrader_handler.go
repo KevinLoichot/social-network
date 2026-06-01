@@ -16,10 +16,19 @@ var upgrader = websocket.Upgrader{
 
 /*
 ServeWS authenticates the user via session cookie, upgrades the HTTP request
-to a WebSocket connection, creates a Client with its message service,
+to a WebSocket connection, creates a Client with all required services,
 registers it in the hub, and starts its read/write goroutines.
 */
-func ServeWS(hub *Hub, authService domain.AuthService, messageService domain.MessageService, w http.ResponseWriter, r *http.Request) {
+func ServeWS(
+	hub *Hub,
+	authService domain.AuthService,
+	messageService domain.MessageService,
+	followService domain.FollowService,
+	groupService domain.GroupService,
+	groupMessageService domain.GroupMessageService,
+	w http.ResponseWriter,
+	r *http.Request,
+) {
 	cookie, err := r.Cookie("session_token")
 	if err != nil {
 		http.Error(w, "unauthorized", http.StatusUnauthorized)
@@ -38,12 +47,15 @@ func ServeWS(hub *Hub, authService domain.AuthService, messageService domain.Mes
 	}
 
 	client := &Client{
-		conn:           conn,
-		send:           make(chan []byte, 256),
-		hub:            hub,
-		userID:         user.ID,
-		username:       user.Username,
-		messageService: messageService,
+		conn:                conn,
+		send:                make(chan []byte, 256),
+		hub:                 hub,
+		userID:              user.ID,
+		username:            user.Username,
+		messageService:      messageService,
+		followService:       followService,
+		groupService:        groupService,
+		groupMessageService: groupMessageService,
 	}
 	hub.register <- client
 

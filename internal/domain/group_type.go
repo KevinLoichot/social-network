@@ -25,6 +25,7 @@ type GroupService interface {
 	CreateGroup(title, description string, creatorID int64) error
 	GetGroup(id int64) (*Group, error)
 	GetGroups() ([]Group, error)
+	GetMembers(groupID int64) ([]GroupMember, error)
 	InviteMember(groupID, inviterID, targetUserID int64) error
 	RequestJoin(groupID, userID int64) error
 	AcceptMember(groupID, actorID, targetUserID int64) error

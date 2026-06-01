@@ -41,6 +41,11 @@ func (s *groupService) GetGroups() ([]domain.Group, error) {
 	return s.repo.GetAll()
 }
 
+// GetMembers returns all members of a group.
+func (s *groupService) GetMembers(groupID int64) ([]domain.GroupMember, error) {
+	return s.repo.GetMembers(groupID)
+}
+
 // InviteMember invites a user to a group (inviter must be an accepted member).
 func (s *groupService) InviteMember(groupID, inviterID, targetUserID int64) error {
 	ok, err := s.repo.IsMember(groupID, inviterID)
